@@ -395,7 +395,7 @@ function layout(meta, body, ctx) {
   <link rel="manifest" href="${root}site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Nunito+Sans:opsz,wght@6..12,600;6..12,700;6..12,800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700&family=Roboto+Mono:wght@700&display=swap">
   <link rel="stylesheet" href="${root}assets/css/styles.css?v=${SITE.version}">
   ${jsonld}
 </head>
