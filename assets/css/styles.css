@@ -1672,3 +1672,11 @@ h4.svc__kicker { letter-spacing: 0; }
 .lhero--contact .form-card h2 { color: var(--ink); }
 .lhero--contact .form-card { box-shadow: 0 30px 60px -36px rgba(10, 10, 12, 0.5); }
 .lhero--contact .channel { box-shadow: none; }
+
+/* Portada: título todo en azul y centrado, como en el manual de marca */
+.hero-v h1, .hero-v h1 .dim { color: var(--blue); }
+.hero-v__copy { text-align: center; }
+.hero-v .lead { margin-inline: auto; }
+.hero-v .btn-row { justify-content: center; }
+@media (min-width: 960px) { .hero-v__copy { max-width: 30rem; } }
+@media (min-width: 960px) and (max-width: 1199px) { .hero-v__copy { max-width: 26rem; } }
