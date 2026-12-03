@@ -1673,5 +1673,6 @@ h4.svc__kicker { letter-spacing: 0; }
 .lhero--contact .form-card { box-shadow: 0 30px 60px -36px rgba(10, 10, 12, 0.5); }
 .lhero--contact .channel { box-shadow: none; }
 
-/* Portada: título todo en azul */
+/* Portada: título en azul con «te guardamos» en negro */
 .hero-v h1, .hero-v h1 .dim { color: var(--blue); }
+.hero-v h1 .hero-v__ink { color: var(--ink); }
