@@ -387,7 +387,7 @@ function layout(meta, body, ctx) {
   <meta property="og:image" content="${SITE.url}assets/img/og-portada.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Angopi Agencia de Seguros: ¡Te guardamos la espalda!">
+  <meta property="og:image:alt" content="En Angopi te guardamos la espalda">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="${root}favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="${root}assets/img/icons/favicon-32.png">
