@@ -23,7 +23,6 @@ const SITE = {
   phone2: '+57 300 202 2101',
   phone2Raw: '+573002022101',
   email: 'info@angopi.co',
-  address: 'Carrera 64B # 85 – 150, Of. 506, Edificio River View',
   city: 'Barranquilla',
   region: 'Atlántico',
 };
@@ -297,7 +296,6 @@ function agencySchema() {
     email: SITE.email,
     address: {
       '@type': 'PostalAddress',
-      streetAddress: SITE.address,
       addressLocality: SITE.city,
       addressRegion: SITE.region,
       addressCountry: 'CO',
@@ -323,7 +321,7 @@ function serviceSchema(meta) {
       name: SITE.legalName,
       telephone: SITE.phone1Raw,
       url: SITE.url,
-      address: { '@type': 'PostalAddress', streetAddress: SITE.address, addressLocality: SITE.city, addressRegion: SITE.region, addressCountry: 'CO' },
+      address: { '@type': 'PostalAddress', addressLocality: SITE.city, addressRegion: SITE.region, addressCountry: 'CO' },
     },
   };
 }
@@ -466,11 +464,8 @@ ${body}
           </ul>
         </div>
         <div class="footer-col">
-          <p class="footer-col__title">Visítanos</p>
-          <address>
-            <a href="${LINKS.maps}" target="_blank" rel="noopener">Carrera 64B # 85 – 150, Of. 506<br>Edificio River View, Barranquilla</a>
-            <a href="${LINKS.maps}" target="_blank" rel="noopener">Cómo llegar</a>
-          </address>
+          <p class="footer-col__title">Ubicación</p>
+          <address>Barranquilla, Colombia</address>
         </div>
       </div>
       <div class="footer-bottom">
