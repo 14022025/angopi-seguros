@@ -276,6 +276,20 @@
     dress();
   }
 
+  // Nuestra historia: cada punto se enciende al pasar por él
+  var steps = document.querySelectorAll('.timeline li');
+  if (steps.length) {
+    var lightSteps = function () {
+      var line = window.innerHeight * 0.72;
+      Array.prototype.forEach.call(steps, function (li) {
+        li.classList.toggle('is-on', calm || li.getBoundingClientRect().top < line);
+      });
+    };
+    lightSteps();
+    window.addEventListener('scroll', lightSteps, { passive: true });
+    window.addEventListener('resize', lightSteps);
+  }
+
   // Cifras que cuentan desde cero
   if ('IntersectionObserver' in window && !calm) {
     var counter = new IntersectionObserver(function (entries) {
