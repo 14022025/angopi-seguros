@@ -1773,3 +1773,18 @@ h4.svc__kicker { letter-spacing: 0; }
   .hero-v__media .hero-v__front, .casita__linea { animation: none; }
   .casita__linea { stroke-dashoffset: 0; }
 }
+
+/* Portada: primero se dibuja la casita (termina hacia los 2,6 s) y luego llegan los mensajes, como en un chat:
+   aparecen desde su colita, con un pequeño rebote, y se quedan flotando suave para siempre. El flote va en
+   `translate` y la entrada en `transform`, así se suman sin saltos. */
+@keyframes chat-pop {
+  0% { opacity: 0; transform: translateY(14px) scale(0.6); }
+  60% { opacity: 1; transform: translateY(-2px) scale(1.03); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes chat-drift { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+.hero-chat--in { transform-origin: 34px 100%; }
+.hero-chat--out { transform-origin: calc(100% - 34px) 100%; }
+.hero-chat--in.hero-in { animation: chat-pop 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 2.5s both, chat-drift 6s ease-in-out 3.3s infinite; }
+.hero-chat--out.hero-in { animation: chat-pop 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 3.4s both, chat-drift 7s ease-in-out 4.2s infinite; }
+@media (prefers-reduced-motion: reduce) { .hero-chat--in.hero-in, .hero-chat--out.hero-in { animation: none; } }
