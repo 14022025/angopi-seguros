@@ -1799,3 +1799,23 @@ h4.svc__kicker { letter-spacing: 0; }
 .js .timeline__when { color: #4b4e56; transition: color 0.45s var(--ease-k); }
 .js .timeline li.is-on::before { background: var(--blue); }
 .js .timeline li.is-on .timeline__when { color: var(--ink); }
+
+/* Arrendamiento: el cotizador ya ocupa su tamaño final mientras carga (nada se corre al terminar)
+   y aparece de una vez, ya con los colores de Angopi */
+.lhero--quote .quoter { min-height: 1060px; }
+@media (min-width: 768px) { .lhero--quote .quoter { min-height: 690px; } }
+@media (min-width: 960px) { .lhero--quote .quoter { min-height: 770px; } }
+@media (min-width: 1080px) { .lhero--quote .quoter { min-height: 720px; } }
+@media (min-width: 1200px) { .lhero--quote .quoter { min-height: 696px; } }
+.js .lhero--quote .quoter arriendy-quoter { display: block; opacity: 0; transition: opacity 0.35s var(--ease); }
+.js .lhero--quote .quoter.is-ready arriendy-quoter { opacity: 1; }
+
+/* Arrendamiento: la foto de «tranquilidad para las dos partes» no se mueve al pasar el mouse */
+@media (hover: hover) { #para-quien .why__media:hover { transform: none; } }
+
+/* Cuatro pasos: al pasar el mouse solo sube el número, el texto se queda quieto */
+@media (hover: hover) {
+  .how__steps li:hover { transform: none; box-shadow: none; }
+  .how__n { transition: transform 0.4s var(--ease-k); }
+  .how__steps li:hover .how__n { transform: translateY(-6px); }
+}
