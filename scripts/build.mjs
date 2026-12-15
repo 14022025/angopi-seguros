@@ -165,8 +165,6 @@ const wa = (text) =>`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(te
 // Fotografías propias en WebP (assets/img/fotos), en dos tamaños cada una
 const PHOTOS = {
   "hero-casa3": [1600, 2400, 3200],
-  personas: [700, 1100],
-  empresas: [900, 1600],
   familia: [900, 1600],
   // ¿Por qué elegir?: una foto por cada punto (Unsplash, uso libre)
   "familia-2": [900, 1600],
@@ -174,25 +172,10 @@ const PHOTOS = {
   "familia-4": [900, 1600],
   campo: [1400, 2400],
   historia: [1400, 2400, 3200],
-  // Fotos de Angopi para el carrusel de servicios (recortadas a 3:4)
-  "svc-auto": [720, 1080],
-  "svc-salud": [720, 1080],
-  "svc-hogar": [720, 1080],
-  "svc-mascota": [720, 1080],
-  "svc-bici": [720, 1080],
-  // Empresas y Arrendamiento: Unsplash (uso libre), con luz cálida como las de personas
-  "svc-arriendo": [720, 1080],
-  "svc-profesional": [720, 1080],
-  "svc-cumplimiento": [720, 1080],
-  "svc-empleados": [720, 1080],
-  "svc-rc": [720, 1080],
-  "svc-negocio": [720, 1080],
-  "svc-transporte": [720, 1080],
-  "svc-obra": [720, 1080],
   // Fotos de los seguros (Personas y Empresas), en alta y con la misma luz: D:/Angopi/herramientas/web-alta.mjs
   "seg-auto": [640, 1000, 1600],
   "seg-moto": [640, 1000, 1600],
-  "seg-soat": [640, 1000, 1600],
+  "seg-soat-hd": [640, 1000, 1600],
   "seg-vida": [640, 1000, 1600],
   "seg-salud": [640, 1000, 1600],
   "seg-hogar": [640, 1000, 1600],
@@ -207,20 +190,11 @@ const PHOTOS = {
   "seg-obra": [640, 1000, 1600],
   "seg-empleados": [640, 1000, 1600],
   "seg-independiente": [640, 1000, 1600],
-  "seg-arriendo": [640, 1000, 1600],
-  "casa-arriendo": [720, 1500],
-  // Provisionales: Unsplash (u:, licencia libre) y vista previa de Magnific (m:, hay que descargarlas con la cuenta antes de publicar)
-  "u-viaje": "m:big-family-leaving-seaside-holiday-with-vehicle-trip-small-child-with-grandparents-parents-travelling-vacation-journey-summer-people-feeling-excited-about-sea-destination_482257-48324.jpg",
-  "u-moto": "m:young-woman-driving-moped-tropical-life_1321-2766.jpg",
+  "seg-arriendo-hd": [640, 1000, 1600],
 };
 function photo(root, name, alt, sizes, attrs = '') {
   const widths = PHOTOS[name];
   if (!widths) throw new Error(`Foto desconocida: ${name}`);
-  if (typeof widths === "string" && widths.startsWith("m:")) {
-    const p = widths.slice(2);
-    const u = (w) => esc(`https://img.magnific.com/free-photo/${p}?w=${w}&q=80`);
-    return `<img src="${u(1000)}" srcset="${u(600)} 600w, ${u(1000)} 1000w" sizes="${sizes}" alt="${esc(alt)}" width="1000" height="667"${attrs ? " " + attrs : ""}>`;
-  }
   if (typeof widths === "string") {
     const id = widths.slice(2);
     const u = (w) => esc(`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&h=${Math.round(w * 4 / 3)}&q=75`);

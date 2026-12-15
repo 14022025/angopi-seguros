@@ -3,6 +3,18 @@
 
   var WHATSAPP = '573013631792';
 
+  // Portadas con varias capas (foto + recorte): se muestran cuando todas cargaron, nunca una después de otra
+  Array.prototype.forEach.call(document.querySelectorAll('[data-juntas]'), function (caja) {
+    var fotos = Array.prototype.slice.call(caja.querySelectorAll('img'));
+    var lista = function () { caja.classList.add('is-lista'); };
+    Promise.all(fotos.map(function (f) {
+      return new Promise(function (ok) {
+        var fin = function () { (f.decode ? f.decode() : Promise.resolve()).then(ok, ok); };
+        if (f.complete) { fin(); } else { f.addEventListener('load', fin); f.addEventListener('error', ok); }
+      });
+    })).then(lista);
+  });
+
   // Navegación flotante: cambia de estilo al dejar el marco oscuro
   var header = document.querySelector('.nav-shell');
   if (header) {
