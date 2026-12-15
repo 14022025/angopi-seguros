@@ -127,15 +127,69 @@
     });
   });
 
-  // ¿Por qué elegir?: cada punto que se abre cambia la foto de la casita
-  var whyPhotos = document.querySelectorAll('.why .house img');
-  if (whyPhotos.length > 1) {
-    Array.prototype.forEach.call(document.querySelectorAll('.why .acc details'), function (d, i) {
+  // ¿Por qué elegir?: cada punto que se abre cambia la foto de la casita, y los puntos pasan solos: 1, 2, 3, 4 y vuelve al 1
+  var why = document.querySelector('#por-que .why');
+  var whyItems = why ? Array.prototype.slice.call(why.querySelectorAll('.acc details')) : [];
+  if (whyItems.length > 1) {
+    var whyPhotos = Array.prototype.slice.call(why.querySelectorAll('.house img'));
+    var whyList = why.querySelector('.acc');
+    var WHY_TIME = 6000;
+    var whyAt = 0, whyTimer = 0, whySeen = false, whyHover = false;
+    var whyPhoto = function (i) {
+      if (!whyPhotos[i] || whyPhotos[i].classList.contains('is-on')) return;
+      whyPhotos.forEach(function (img, k) {
+        img.classList.toggle('is-prev', img.classList.contains('is-on'));
+        img.classList.toggle('is-on', k === i);
+      });
+    };
+    var whyPlay = function () {
+      clearTimeout(whyTimer);
+      if (calm || !whySeen || whyHover || document.hidden) return;
+      whyTimer = setTimeout(function () {
+        // Si alguien va con el teclado, se espera a que salga de la lista
+        if (whyList.querySelector('summary:focus-visible')) { whyPlay(); return; }
+        var next = (whyAt + 1) % whyItems.length;
+        whyItems.forEach(function (d) { if (d.open && !d.classList.contains('is-closing')) closeItem(d); });
+        openItem(whyItems[next]);
+        whyAt = next;
+        whyPhoto(next);
+        whyPlay();
+      }, WHY_TIME);
+    };
+    whyItems.forEach(function (d, i) {
       d.querySelector('summary').addEventListener('click', function () {
-        if (!d.open || d.classList.contains('is-closing') || !whyPhotos[i]) return;
-        Array.prototype.forEach.call(whyPhotos, function (img, k) { img.classList.toggle('is-on', k === i); });
+        if (d.open && !d.classList.contains('is-closing')) { whyAt = i; whyPhoto(i); }
+        whyPlay();
       });
     });
+    // Todos los textos miden lo mismo: al cambiar de punto, la página no se mueve
+    var whyLevel = function () {
+      var bodies = whyItems.map(function (d) { return d.querySelector('.acc__body'); });
+      var open = whyItems.map(function (d) { return d.open; });
+      bodies.forEach(function (b) { b.style.minHeight = ''; });
+      whyItems.forEach(function (d) { d.open = true; });
+      var max = Math.max.apply(null, bodies.map(function (b) { return b.offsetHeight; }));
+      whyItems.forEach(function (d, i) { d.open = open[i]; });
+      bodies.forEach(function (b) { b.style.minHeight = max + 'px'; });
+    };
+    var whyWidth = window.innerWidth;
+    whyLevel();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(whyLevel);
+    window.addEventListener('resize', function () {
+      if (window.innerWidth === whyWidth) return;
+      whyWidth = window.innerWidth;
+      whyLevel();
+    });
+    // Se detiene mientras se lee con el cursor encima de la lista, fuera de la pantalla o en otra pestaña
+    whyList.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { whyHover = true; whyPlay(); } });
+    whyList.addEventListener('pointerleave', function () { whyHover = false; whyPlay(); });
+    document.addEventListener('visibilitychange', whyPlay);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        whySeen = entries[entries.length - 1].isIntersecting;
+        whyPlay();
+      }, { threshold: 0.35 }).observe(why);
+    }
   }
 
   // Carrusel de servicios: pestañas Personas / Empresas y flechas
