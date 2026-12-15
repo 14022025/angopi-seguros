@@ -462,7 +462,7 @@ ${body}
       </div>
       <div class="footer-bottom">
         <p>© ${new Date().getFullYear()} ${SITE.legalName} NIT ${SITE.nit}</p>
-        <p><a href="${root}politica-de-datos/">Política de tratamiento de datos</a></p>
+        <p class="footer-legal"><a href="${root}politica-de-datos/">Política de tratamiento de datos</a><a href="${root}creditos-de-imagenes/">Créditos de imágenes</a><a href="https://www.magnific.com" target="_blank" rel="noopener">Designed by Magnific</a></p>
       </div>
     </div>
   </footer>

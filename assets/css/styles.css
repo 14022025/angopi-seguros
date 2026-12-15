@@ -739,6 +739,8 @@ body.nav-open .nav-shell .menu-toggle { background: var(--brand-800) !important;
 .social .icon { width: 18px; height: 18px; }
 .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 48px; padding-top: 22px; border-top: 1px solid var(--line); font-size: var(--fs-xs); }
 .footer-bottom p { max-width: 62ch; }
+.footer-bottom .footer-legal { display: flex; flex-wrap: wrap; gap: 8px 22px; max-width: none; }
+@media (max-width: 720px) { .footer-bottom .footer-legal { flex-direction: column; } }
 
 /* ---------- WhatsApp flotante ---------- */
 .wa-float {
