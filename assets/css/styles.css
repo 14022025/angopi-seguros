@@ -1618,7 +1618,7 @@ h4.svc__kicker { letter-spacing: 0; }
 .map iframe { filter: none; }
 .direct { display: grid; gap: 10px; list-style: none; }
 @media (min-width: 640px) { .direct { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1000px) { .direct { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .direct { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .direct a { display: block; height: 100%; padding: 16px 18px; border-radius: var(--r); background: #fff; color: inherit; text-decoration: none; box-shadow: 0 14px 30px -26px rgba(10, 10, 12, 0.4); }
 .direct strong { display: block; font-family: var(--font-title); font-weight: 800; }
 .direct span { display: block; margin-top: 2px; font-size: var(--fs-sm); color: var(--blue); overflow-wrap: anywhere; }
@@ -1788,3 +1788,18 @@ h4.svc__kicker { letter-spacing: 0; }
 .hero-chat--in.hero-in { animation: chat-pop 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 2.5s both, chat-drift 6s ease-in-out 3.3s infinite; }
 .hero-chat--out.hero-in { animation: chat-pop 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 3.4s both, chat-drift 7s ease-in-out 4.2s infinite; }
 @media (prefers-reduced-motion: reduce) { .hero-chat--in.hero-in, .hero-chat--out.hero-in { animation: none; } }
+
+/* Historia: las fechas empiezan en gris (más oscuro que el texto) y los puntos en gris claro; al bajar, cada
+   paso que pasa la mitad de la pantalla se enciende: fecha en negro y punto en azul. Sin JS, todo encendido. */
+.js .timeline li::before { background: #c9ccd2; transition: background-color 0.5s var(--ease-k); }
+.js .timeline .timeline__when { color: #50545c; transition: color 0.5s var(--ease-k); }
+.js .timeline li.is-lit::before { background: var(--blue); }
+.js .timeline li.is-lit .timeline__when { color: var(--ink); }
+
+/* Aliados: el carrusel va más despacio y debajo lleva una línea pequeña que dice qué son */
+.marquee__track { animation-duration: 70s; }
+.allies-note {
+  margin: 12px auto 0; text-align: center; font-size: var(--fs-sm); color: var(--muted);
+  animation: rise 1s var(--ease-k) 0.6s both;
+}
+@media (prefers-reduced-motion: reduce) { .allies-note { animation: none; } }

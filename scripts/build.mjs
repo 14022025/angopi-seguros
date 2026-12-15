@@ -242,6 +242,8 @@ function render(html, ctx) {
   let out = html;
   for (let pass = 0; pass < 4; pass++) {
     out = out
+      // {{# … #}}: bloque guardado en el código fuente que no sale en la web
+      .replace(/\{\{#[\s\S]*?#\}\}/g, '')
       .replace(/\{\{partial:([\w-]+)\}\}/g, (_, n) => partial(n))
       .replace(/\{\{icon:([\w-]+)(?::([^}]+))?\}\}/g, (_, n, c) => icon(n, c || ''))
       .replace(/\{\{seal:([\w-]+)(?::([^}]+))?\}\}/g, (_, n, c) => seal(n, c || ''))

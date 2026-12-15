@@ -48,6 +48,21 @@
   var each = function (sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); };
 
   // Bloques que suben 32 px y aparecen; los hermanos entran uno tras otro
+
+  // Historia: cada paso se enciende (fecha negra, punto azul) cuando pasa la mitad de la pantalla al bajar
+  var steps = document.querySelectorAll('.timeline li');
+  if (steps.length) {
+    var ticking = false;
+    var light = function () {
+      ticking = false;
+      var line = window.innerHeight * 0.6;
+      Array.prototype.forEach.call(steps, function (li) { li.classList.toggle('is-lit', li.getBoundingClientRect().top < line); });
+    };
+    var onScroll = function () { if (!ticking) { ticking = true; window.requestAnimationFrame(light); } };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    light();
+  }
   var reveals = document.querySelectorAll('.reveal');
   var showAll = function () { Array.prototype.forEach.call(reveals, function (el) { el.classList.add('is-in'); }); };
   if ('IntersectionObserver' in window && !calm) {
