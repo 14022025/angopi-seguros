@@ -331,11 +331,11 @@
     // Se muestra solo cuando ya está pintado y vestido: así no se ve saltar ni cambiar de aspecto
     var box = quoter.closest('.quoter');
     var shown = false;
-    var show = function () { if (!shown && box) { shown = true; box.classList.add('is-ready'); } };
+    var show = function () { if (!shown && box) { shown = true; box.classList.add('is-ready'); window.setTimeout(function () { var wait = box.querySelector('.quoter__wait'); if (wait) wait.remove(); }, 500); } };
     var reveal = function () {
       var waits = 0;
       var check = function () {
-        if (quoter.shadowRoot.querySelector('.card') || ++waits > 100) { window.requestAnimationFrame(show); return; }
+        if (quoter.shadowRoot.querySelector('.card') || ++waits > 100) { window.setTimeout(show, 350); return; } // los colores de Angopi terminan de aplicarse debajo de la copia
         window.setTimeout(check, 50);
       };
       check();
@@ -392,6 +392,15 @@
     var text = last.nodeValue.replace(/\s+$/, '');
     var i = text.lastIndexOf(' ');
     if (i > 0) last.nodeValue = text.slice(0, i) + ' ' + last.nodeValue.slice(i + 1);
+  });
+
+  // Barra de seguros: el que se elige queda marcado en azul
+  var saltos = document.querySelectorAll('.jump-link');
+  Array.prototype.forEach.call(saltos, function (a) {
+    a.addEventListener('click', function () {
+      Array.prototype.forEach.call(saltos, function (b) { b.removeAttribute('aria-current'); });
+      a.setAttribute('aria-current', 'true');
+    });
   });
 
   // Formularios que arman un mensaje de WhatsApp

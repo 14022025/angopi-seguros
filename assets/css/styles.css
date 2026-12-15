@@ -1618,12 +1618,6 @@ h4.svc__kicker { letter-spacing: 0; }
 .visit { margin: 16px 0 20px; font-style: normal; font-size: var(--fs-md); color: var(--muted); }
 .map { box-shadow: 0 30px 60px -36px rgba(10, 10, 12, 0.4); border-radius: var(--r-lg); }
 .map iframe { filter: none; }
-.direct { display: grid; gap: 10px; list-style: none; }
-@media (min-width: 640px) { .direct { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1000px) { .direct { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
-.direct a { display: block; height: 100%; padding: 16px 18px; border-radius: var(--r); background: #fff; color: inherit; text-decoration: none; box-shadow: 0 14px 30px -26px rgba(10, 10, 12, 0.4); }
-.direct strong { display: block; font-family: var(--font-title); font-weight: 800; }
-.direct span { display: block; margin-top: 2px; font-size: var(--fs-sm); color: var(--blue); overflow-wrap: anywhere; }
 
 /* Cierre con la línea larga: en celular puede partirse en dos */
 @media (max-width: 720px) { .cta__line { white-space: normal; } }
@@ -1711,38 +1705,48 @@ h4.svc__kicker { letter-spacing: 0; }
   .lhero__bubble, .why__bubble { animation: none; }
 }
 
-/* ---------- Atajos a cada seguro (Personas y Empresas): franja blanca debajo de
-   la portada, una sola fila de botones con el sello de cada seguro ---------- */
+/* ---------- Atajos a cada seguro (Personas y Empresas): una sola barra blanca
+   debajo de la portada, con íconos de línea y solo el elegido en azul ---------- */
 .lhero { flex-direction: column; justify-content: center; align-items: stretch; }
 .jump-bar {
+  display: flex; align-items: center; gap: clamp(12px, 2vw, 28px);
   width: min(calc(100% - 2 * var(--gutter)), var(--container)); max-width: none;
-  margin: clamp(28px, 1.5rem + 1.5vw, 48px) auto 0; padding: 10px;
+  margin: clamp(28px, 1.5rem + 1.5vw, 48px) auto 0; padding: 10px 16px 10px 28px;
   border: 1px solid var(--line); border-radius: var(--r-lg); background: #fff;
 }
+.jump-bar__title {
+  flex: none; margin: 0;
+  font-size: 1.125rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; color: var(--ink);
+}
+.jump-bar__title .eyebrow { display: block; margin-bottom: 4px; font-size: 0.6875rem; color: var(--blue); }
 .jump-bar .jump {
-  display: flex; flex-wrap: nowrap; gap: 8px; margin: 0; padding: 0; list-style: none;
+  display: flex; flex: 1 1 auto; flex-wrap: nowrap; min-width: 0; margin: 0; padding: 0; list-style: none;
   overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
 }
 .jump-bar .jump::-webkit-scrollbar { display: none; }
-.jump-bar .jump li { flex: 1 1 0; min-width: 96px; display: flex; margin: 0; }
-.jump-bar .chip {
-  flex-direction: column; justify-content: center; align-items: center; gap: 10px;
-  width: 100%; min-height: 0; padding: 16px 8px;
-  border: 1px solid var(--line); border-radius: 16px;
-  background: #fff; box-shadow: none;
-  font-size: 0.8125rem; font-weight: 600; line-height: 1.2; text-align: center; color: var(--ink);
-  transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease), transform 0.2s var(--ease);
+.jump-bar .jump li { flex: 1 0 auto; display: flex; margin: 0; }
+.jump-link {
+  position: relative;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; min-height: 72px; padding: 10px 8px 12px;
+  font-size: 0.8125rem; font-weight: 600; line-height: 1.2; text-align: center; text-decoration: none; color: var(--ink-2);
+  transition: color 0.2s var(--ease);
 }
-.jump-bar .chip .seal { width: 52px; height: 52px; box-shadow: none; }
-.jump-bar .chip .seal svg { width: 84%; height: 84%; }
-.jump-bar .chip:hover, .jump-bar .chip:focus-visible {
-  background: var(--blue); border-color: var(--blue); color: #fff;
+.jump-link .icon { width: 24px; height: 24px; color: currentColor; }
+.jump-link::after {
+  content: ""; position: absolute; left: 8px; right: 8px; bottom: 0; height: 2px; border-radius: 2px;
+  background: var(--blue); transform: scaleX(0); transition: transform 0.25s var(--ease);
 }
-.jump-bar .chip .seal { transition: transform 0.2s var(--ease); }
-.jump-bar .chip:hover .seal, .jump-bar .chip:focus-visible .seal { transform: scale(1.08); }
-@media (max-width: 559px) { .jump-bar .jump li { flex: 0 0 92px; min-width: 0; } .jump-bar { padding: 8px; } }
-@media (prefers-reduced-motion: reduce) { .jump-bar .chip:hover .seal, .jump-bar .chip:focus-visible .seal { transform: none; } }
-.jump-bar__title { margin: 8px 0 12px 8px; font-size: 0.6875rem; }
+.jump-link:hover, .jump-link[aria-current] { color: var(--blue); }
+.jump-link[aria-current]::after { transform: scaleX(1); }
+.jump-link:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; border-radius: var(--r-sm); }
+@media (max-width: 959px) {
+  .jump-bar { flex-direction: column; align-items: stretch; gap: 8px; padding: 18px 0 8px; }
+  .jump-bar__title { padding-inline: 20px; }
+  .jump-bar .jump { padding-inline: 8px; }
+  .jump-bar .jump li { min-width: 84px; }
+}
+@media (prefers-reduced-motion: reduce) { .jump-link, .jump-link::after { transition: none; } }
 
 /* Portada: la línea de la casita se dibuja sola al entrar, se queda y cada tanto se borra y se vuelve a dibujar.
    Capas: foto sin línea → línea → recorte de la familia → la barra de abajo de la línea otra vez, que va delante
@@ -1809,8 +1813,13 @@ h4.svc__kicker { letter-spacing: 0; }
 @media (min-width: 960px) { .lhero--quote .quoter { min-height: 770px; } }
 @media (min-width: 1080px) { .lhero--quote .quoter { min-height: 720px; } }
 @media (min-width: 1200px) { .lhero--quote .quoter { min-height: 696px; } }
-.js .lhero--quote .quoter arriendy-quoter { display: block; opacity: 0; transition: opacity 0.35s var(--ease); }
-.js .lhero--quote .quoter.is-ready arriendy-quoter { opacity: 1; }
+.lhero--quote .quoter { display: grid; align-items: start; }
+.lhero--quote .quoter > * { grid-area: 1 / 1; min-width: 0; }
+.quoter__wait { z-index: 1; pointer-events: none; transition: opacity 0.4s var(--ease); }
+html:not(.js) .quoter__wait { display: none; }
+.lhero--quote .quoter.is-ready .quoter__wait { opacity: 0; }
+.lhero--quote .quoter arriendy-quoter { display: block; }
+.js .lhero--quote .quoter:not(.is-ready) arriendy-quoter { opacity: 0; }
 
 /* Arrendamiento: la foto de «tranquilidad para las dos partes» no se mueve al pasar el mouse */
 @media (hover: hover) { #para-quien .why__media:hover { transform: none; } }
@@ -1821,3 +1830,30 @@ h4.svc__kicker { letter-spacing: 0; }
   .how__n { transition: transform 0.4s var(--ease-k); }
   .how__steps li:hover .how__n { transform: translateY(-6px); }
 }
+
+/* Cuatro pasos: la primera vez que se llega, aparecen en orden 1 → 2 → 3 → 4 mientras la línea avanza. Después se quedan quietos */
+@media (prefers-reduced-motion: no-preference) {
+  .js .how__steps--turno li.reveal { opacity: 1; transform: none; }
+  .js .how__steps--turno .how__n { scale: 0; transition: scale 0.6s cubic-bezier(0.34, 1.5, 0.64, 1) var(--turno, 0s), transform 0.4s var(--ease-k); }
+  .js .how__steps--turno h3, .js .how__steps--turno p { opacity: 0; translate: 0 14px; transition: opacity 0.6s var(--ease-k) calc(var(--turno, 0s) + 0.18s), translate 0.6s var(--ease-k) calc(var(--turno, 0s) + 0.18s); }
+  .js .how__steps--turno .is-in .how__n { scale: 1; }
+  .js .how__steps--turno .is-in h3, .js .how__steps--turno .is-in p { opacity: 1; translate: 0 0; }
+}
+@media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
+  .how__steps--turno li:nth-child(2) { --turno: 0.5s; }
+  .how__steps--turno li:nth-child(3) { --turno: 1s; }
+  .how__steps--turno li:nth-child(4) { --turno: 1.5s; }
+  .js .how__steps--turno::before { transform: scaleX(0); transform-origin: left; transition: transform 1.7s cubic-bezier(0.4, 0, 0.6, 1) 0.1s; }
+  .js .how__steps--turno:has(.is-in)::before { transform: none; }
+}
+
+/* Contacto: al entrar todo es azul, de borde a borde */
+.lhero--contact { margin: 0; border-radius: 0; min-height: 100vh; min-height: 100svh; }
+
+/* Encuadre de las fotos de Empresas y Arrendamiento: cabezas completas y a la vista la mesa o el mostrador */
+:is(.ins__media, .svc__media) img[src*="emp-obra"] { object-position: 50% 12%; }
+:is(.ins__media, .svc__media) img[src*="emp-negocio"] { object-position: 50% 50%; }
+:is(.ins__media, .svc__media) img[src*="emp-empleados"] { object-position: 50% 55%; }
+:is(.ins__media, .svc__media) img[src*="emp-independiente"] { object-position: 50% 18%; }
+:is(.ins__media, .svc__media) img[src*="emp-arriendo"] { object-position: 50% 24%; }
+#para-quien .house img[src*="emp-arriendo"] { object-position: 50% 30%; }

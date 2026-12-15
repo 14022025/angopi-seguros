@@ -122,6 +122,8 @@ const ICONS = {
   'user-check': '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/>',
   compass: '<circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36z"/>',
   award: '<circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>',
+  heart: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+  'plus-square': '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8"/><path d="M8 12h8"/>',
   menu: '<path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/>',
   close: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
   camera: '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>',
@@ -150,7 +152,6 @@ function icon(name, cls = '') {
 // Sello de Angopi (como en sus redes): escudo relleno con el ícono en blanco, dentro de un círculo
 const SEAL_SHIELD = 'M24 5c4.6 3.6 10 5.4 16 5.6V23c0 9.6-6.6 16.4-16 20-9.4-3.6-16-10.4-16-20V10.6C14 10.4 19.4 8.6 24 5Z';
 const SEAL_GLYPHS = {
-  heart: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
   cross: '<path d="M12 5v14"/><path d="M5 12h14"/>',
 };
 function seal(name, cls = '') {
@@ -188,6 +189,14 @@ const PHOTOS = {
   "svc-negocio": [720, 1080],
   "svc-transporte": [720, 1080],
   "svc-obra": [720, 1080],
+  "emp-rc": [720, 1080],
+  "emp-cumplimiento": [720, 1080],
+  "emp-negocio": [720, 1080],
+  "emp-transporte": [720, 1080],
+  "emp-obra": [720, 1080],
+  "emp-empleados": [720, 1080],
+  "emp-independiente": [720, 1080],
+  "emp-arriendo": [720, 1080],
   // Provisionales: Unsplash (u:, licencia libre) y vista previa de Magnific (m:, hay que descargarlas con la cuenta antes de publicar)
   "u-viaje": "m:big-family-leaving-seaside-holiday-with-vehicle-trip-small-child-with-grandparents-parents-travelling-vacation-journey-summer-people-feeling-excited-about-sea-destination_482257-48324.jpg",
   "u-moto": "m:young-woman-driving-moped-tropical-life_1321-2766.jpg",

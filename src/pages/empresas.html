@@ -22,22 +22,22 @@ light: true
     </figure>
   </div>
   <nav class="jump-bar hero-in" aria-labelledby="elige-t">
-    <p class="eyebrow jump-bar__title" id="elige-t">Elige tu seguro</p>
+    <p class="jump-bar__title" id="elige-t"><span class="eyebrow">Seguros</span> Elige el tuyo</p>
     <ul class="jump">
-      <li><a class="chip" href="#responsabilidad-civil">{{seal:scale}}Responsabilidad civil</a></li>
-      <li><a class="chip" href="#cumplimiento">{{seal:handshake}}Cumplimiento</a></li>
-      <li><a class="chip" href="#danos-lucro">{{seal:flame}}Daños en tu negocio</a></li>
-      <li><a class="chip" href="#transporte">{{seal:truck}}Transporte</a></li>
-      <li><a class="chip" href="#montaje">{{seal:helmet}}Obras</a></li>
-      <li><a class="chip" href="#empleados">{{seal:users}}Empleados</a></li>
-      <li><a class="chip" href="#profesionales">{{seal:briefcase}}Independientes</a></li>
+      <li><a class="jump-link" aria-current="true" href="#responsabilidad-civil">{{icon:scale}}Responsabilidad civil</a></li>
+      <li><a class="jump-link" href="#cumplimiento">{{icon:handshake}}Cumplimiento</a></li>
+      <li><a class="jump-link" href="#danos-lucro">{{icon:flame}}Daños en tu negocio</a></li>
+      <li><a class="jump-link" href="#transporte">{{icon:truck}}Transporte</a></li>
+      <li><a class="jump-link" href="#montaje">{{icon:helmet}}Obras</a></li>
+      <li><a class="jump-link" href="#empleados">{{icon:users}}Empleados</a></li>
+      <li><a class="jump-link" href="#profesionales">{{icon:briefcase}}Independientes</a></li>
     </ul>
   </nav>
 </section>
 
 <section class="ins" id="responsabilidad-civil" aria-labelledby="rc-t">
   <div class="container ins__grid">
-    <figure class="ins__media">{{photo:svc-rc|Dos profesionales sonríen mientras revisan el computador|(min-width: 960px) 700px, 100vw|loading="lazy"}}</figure>
+    <figure class="ins__media">{{photo:emp-rc|Una estilista sonríe mientras le lava el pelo a una clienta|(min-width: 960px) 700px, 100vw|loading="lazy"}}</figure>
     <div class="ins__card reveal">
       {{seal:scale}}
       <p class="eyebrow">Si tu actividad afecta a otros</p>
@@ -51,7 +51,7 @@ light: true
 
 <section class="ins ins--flip" id="cumplimiento" aria-labelledby="cumplimiento-t">
   <div class="container ins__grid">
-    <figure class="ins__media">{{photo:svc-cumplimiento|Dos socios sonríen y se dan la mano|(min-width: 960px) 700px, 100vw|loading="lazy"}}</figure>
+    <figure class="ins__media">{{photo:emp-cumplimiento|Un hombre firma un contrato mientras su socia lo acompaña|(min-width: 960px) 700px, 100vw|loading="lazy"}}</figure>
     <div class="ins__card reveal">
       {{seal:handshake}}
       <p class="eyebrow">Si un contrato te la pide</p>
@@ -65,7 +65,7 @@ light: true
 
 <section class="ins" id="danos-lucro" aria-labelledby="danos-t">
   <div class="container ins__grid">
-    <figure class="ins__media">{{photo:svc-negocio|Un comerciante sonríe detrás del mostrador de su tienda|(min-width: 960px) 700px, 100vw|loading="lazy"}}</figure>
+    <figure class="ins__media">{{photo:emp-negocio|La dueña de un café sonríe detrás del mostrador con su tableta|(min-width: 960px) 700px, 100vw|loading="lazy"}}</figure>
     <div class="ins__card reveal">
       {{seal:flame}}
       <p class="eyebrow">Si algo le pasa a tu negocio</p>
@@ -79,7 +79,7 @@ light: true
 
 <section class="ins ins--flip" id="transporte" aria-labelledby="transporte-t">
   <div class="container ins__grid">
-    <figure class="ins__media">{{photo:svc-transporte|Un conductor sonríe con su gorra roja dentro de su vehículo|(min-width: 960px) 700px, 100vw|loading="lazy"}}</figure>
+    <figure class="ins__media">{{photo:emp-transporte|Un transportador carga cajas en su camioneta|(min-width: 960px) 700px, 100vw|loading="lazy"}}</figure>
     <div class="ins__card reveal">
       {{seal:truck}}
       <p class="eyebrow">Si mueves mercancía</p>
@@ -93,7 +93,7 @@ light: true
 
 <section class="ins" id="montaje" aria-labelledby="montaje-t">
   <div class="container ins__grid">
-    <figure class="ins__media">{{photo:svc-obra|Un constructor con casco mira el horizonte al atardecer|(min-width: 960px) 700px, 100vw|loading="lazy"}}</figure>
+    <figure class="ins__media">{{photo:emp-obra|Un constructor con casco sonríe apoyado junto a una máquina|(min-width: 960px) 700px, 100vw|loading="lazy"}}</figure>
     <div class="ins__card reveal">
       {{seal:helmet}}
       <p class="eyebrow">Si estás construyendo</p>
@@ -107,7 +107,7 @@ light: true
 
 <section class="ins ins--flip" id="empleados" aria-labelledby="empleados-t">
   <div class="container ins__grid">
-    <figure class="ins__media">{{photo:svc-empleados|Dos compañeras de trabajo brindan y ríen en la oficina|(min-width: 960px) 700px, 100vw|loading="lazy"}}</figure>
+    <figure class="ins__media">{{photo:emp-empleados|Tres compañeras de trabajo revisan una tableta en la mesa|(min-width: 960px) 700px, 100vw|loading="lazy"}}</figure>
     <div class="ins__card reveal">
       {{seal:users}}
       <p class="eyebrow">Si quieres cuidar a tu equipo</p>
@@ -121,7 +121,7 @@ light: true
 
 <section class="ins" id="profesionales" aria-labelledby="profesionales-t">
   <div class="container ins__grid">
-    <figure class="ins__media">{{photo:svc-profesional|Un profesional independiente sonríe frente a su portátil|(min-width: 960px) 700px, 100vw|loading="lazy"}}</figure>
+    <figure class="ins__media">{{photo:emp-independiente|Una trabajadora independiente sonríe en su tienda de ropa, apoyada en una caja de envíos|(min-width: 960px) 700px, 100vw|loading="lazy"}}</figure>
     <div class="ins__card reveal">
       {{seal:briefcase}}
       <p class="eyebrow">Si trabajas por tu cuenta</p>
