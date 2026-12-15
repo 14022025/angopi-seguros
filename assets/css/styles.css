@@ -1850,10 +1850,9 @@ html:not(.js) .quoter__wait { display: none; }
 /* Contacto: al entrar todo es azul, de borde a borde */
 .lhero--contact { margin: 0; border-radius: 0; min-height: 100vh; min-height: 100svh; }
 
-/* Encuadre de las fotos de Empresas y Arrendamiento: cabezas completas y a la vista la mesa o el mostrador */
-:is(.ins__media, .svc__media) img[src*="emp-obra"] { object-position: 50% 12%; }
-:is(.ins__media, .svc__media) img[src*="emp-negocio"] { object-position: 50% 50%; }
-:is(.ins__media, .svc__media) img[src*="emp-empleados"] { object-position: 50% 55%; }
-:is(.ins__media, .svc__media) img[src*="emp-independiente"] { object-position: 50% 18%; }
-:is(.ins__media, .svc__media) img[src*="emp-arriendo"] { object-position: 50% 24%; }
-#para-quien .house img[src*="emp-arriendo"] { object-position: 50% 30%; }
+/* Fotos de los seguros: si la caja es más baja que la foto, se recorta por abajo y no por la cabeza */
+:is(.ins__media, .svc__media) img[src*="seg-"] { object-position: 50% 12%; }
+
+/* Arrendamiento, «Para quién es»: la cabeza y la mano salen de la casita */
+#para-quien .house img.house__front { inset: auto; left: -8%; top: -12%; width: 110%; height: 112%; max-width: none; object-fit: fill; clip-path: none; }
+#para-quien .why__media { padding-top: 5%; }
