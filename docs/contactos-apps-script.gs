@@ -2,19 +2,19 @@
  * Solicitudes de angopi.co → hoja de Google de ANGOPI + aviso por correo.
  * Va dentro de la hoja (Extensiones → Apps Script). Guía: docs/formulario-contacto.md
  *
- * Pasos: 1) pegar este código  2) cambiar los correos de AVISAR_A  3) ejecutar «preparar» una vez
+ * Pasos: 1) pegar este código  2) revisar los correos de AVISAR_A (hoy angopi.ltda@gmail.com, según el brief de Angopi)  3) ejecutar «preparar» una vez
  *        4) Implementar → Aplicación web (Ejecutar como: yo · Acceso: cualquier persona).
  * Cada formulario tiene su pestaña: Contactos, Vida, Salud, Hogar, Estudiantil, Autos.
  */
 
-// ⚠️ Correos que reciben el aviso, por formulario (varios separados por coma). Los define Angopi.
+// ⚠️ Correos que reciben el aviso, por formulario (varios separados por coma). Según el brief de Angopi, todos van a angopi.ltda@gmail.com.
 var AVISAR_A = {
-  contacto: 'CAMBIAR@angopi.co',
-  vida: 'CAMBIAR@angopi.co',
-  salud: 'CAMBIAR@angopi.co',
-  hogar: 'CAMBIAR@angopi.co',
-  estudiantil: 'CAMBIAR@angopi.co',
-  autos: 'CAMBIAR@angopi.co',
+  contacto: 'angopi.ltda@gmail.com',
+  vida: 'angopi.ltda@gmail.com',
+  salud: 'angopi.ltda@gmail.com',
+  hogar: 'angopi.ltda@gmail.com',
+  estudiantil: 'angopi.ltda@gmail.com',
+  autos: 'angopi.ltda@gmail.com',
 };
 
 var PESTANAS = { contacto: 'Contactos', vida: 'Vida', salud: 'Salud', hogar: 'Hogar', estudiantil: 'Estudiantil', autos: 'Autos' };

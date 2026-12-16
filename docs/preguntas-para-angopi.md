@@ -16,7 +16,7 @@ Cotización: **Hogar** (71 respuestas), **Pyme** (20), **Vida** (15), **Salud** 
 - [ ] Archivos que hoy piden los formularios (avalúos y facturas en Hogar; Cámara de Comercio, RUT, cédula del representante y estados financieros en Pyme): en el sitio no se suben, el asesor los pide por canal seguro. ¿Confirman?
 
 ## Quién recibe y quién ve
-- [ ] ¿A qué correo(s) deben llegar los avisos de nuevas solicitudes del formulario de contacto? (`AVISAR_A` en el script)
+- [x] Avisos de formularios: respondido en el brief (3 dic) — llegan a angopi.ltda@gmail.com, sincronizado con Outlook de gerencia y comercial. Ya está en `AVISAR_A`.
 - [ ] El enlace `wa.me/573013631792` muestra el nombre de una **persona** («Andres Gonzalez de P»), no de la empresa, y sin señal de WhatsApp Business. ¿Es una línea personal? Conviene un perfil de empresa con el nombre «Angopi».
 - [ ] ¿Quién atiende el WhatsApp +57 301 363 1792? ¿Es WhatsApp Business? ¿Cuántas personas lo usan?
 - [ ] ¿Quién puede ver la hoja «Contactos» (nombres y teléfonos)? Idealmente solo quien atiende solicitudes.
