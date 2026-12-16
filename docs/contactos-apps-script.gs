@@ -4,18 +4,20 @@
  *
  * Pasos: 1) pegar este código  2) cambiar los correos de AVISAR_A  3) ejecutar «preparar» una vez
  *        4) Implementar → Aplicación web (Ejecutar como: yo · Acceso: cualquier persona).
- * Cada formulario tiene su pestaña: Contactos, Vida, Hogar, Pyme.
+ * Cada formulario tiene su pestaña: Contactos, Vida, Salud, Hogar, Estudiantil, Autos.
  */
 
 // ⚠️ Correos que reciben el aviso, por formulario (varios separados por coma). Los define Angopi.
 var AVISAR_A = {
   contacto: 'CAMBIAR@angopi.co',
   vida: 'CAMBIAR@angopi.co',
+  salud: 'CAMBIAR@angopi.co',
   hogar: 'CAMBIAR@angopi.co',
-  pyme: 'CAMBIAR@angopi.co',
+  estudiantil: 'CAMBIAR@angopi.co',
+  autos: 'CAMBIAR@angopi.co',
 };
 
-var PESTANAS = { contacto: 'Contactos', vida: 'Vida', hogar: 'Hogar', pyme: 'Pyme' };
+var PESTANAS = { contacto: 'Contactos', vida: 'Vida', salud: 'Salud', hogar: 'Hogar', estudiantil: 'Estudiantil', autos: 'Autos' };
 var ESTADOS = ['Nuevo', 'Contactado', 'Cotizando', 'Cerrado', 'No interesa'];
 var COLORES = { 'Nuevo': '#FFE08A', 'Contactado': '#BFD7FF', 'Cotizando': '#D9C8F5', 'Cerrado': '#BDE8C8', 'No interesa': '#E3E3E3' };
 var AZUL = '#418EF2';

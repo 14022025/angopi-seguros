@@ -76,50 +76,37 @@
   <div class="container">
     <div class="panel">
       <div class="card cot-card">
-        <p class="cot-intro">Entre más información nos des, mejor podemos evaluar tu situación. Lo que no quieras responder aquí, puedes decírselo después a tu asesor por llamada.</p>
-        <form class="form cotizador" data-cotizador data-formulario="vida" data-producto="Seguro de vida" data-endpoint="" data-total="5" novalidate>
+        <p class="cot-intro">Son pocos datos. Lo que no quieras responder aquí, puedes decírselo después a tu asesor por llamada.</p>
+        <form class="form cotizador" data-cotizador data-formulario="vida" data-producto="Seguro de vida" data-endpoint="" data-total="3" novalidate>
           <div class="cot-progress" aria-hidden="true"><span class="cot-progress__bar"></span></div>
-          <p class="cot-count" data-cot-count aria-live="polite">Paso 1 de 5</p>
+          <p class="cot-count" data-cot-count aria-live="polite">Paso 1 de 3</p>
           
         <section class="cot-step" data-step="0" aria-labelledby="paso-0">
           <h2 id="paso-0">Tus datos</h2>
-          <p class="cot-step__intro">Lo necesario para poder contactarte y personalizar tu cotización.</p>
+          <p class="cot-step__intro">Lo necesario para contactarte y personalizar tu cotización.</p>
           <div class="cot-fields"><div class="field" data-k="nombre" data-label="Nombre completo" data-req="1"><label for="f-nombre">Nombre completo <span class="req" aria-hidden="true">*</span></label><input class="input" id="f-nombre" name="nombre" type="text" autocomplete="name" required><p class="field__error" data-error-for="nombre"></p></div>
 <div class="field" data-k="celular" data-label="Celular o WhatsApp" data-req="1"><label for="f-celular">Celular o WhatsApp <span class="req" aria-hidden="true">*</span></label><input class="input" id="f-celular" name="celular" type="tel" autocomplete="tel" placeholder="+57" required><p class="field__error" data-error-for="celular"></p></div>
 <div class="field" data-k="correo" data-label="Correo electrónico" data-req="1"><label for="f-correo">Correo electrónico <span class="req" aria-hidden="true">*</span></label><input class="input" id="f-correo" name="correo" type="email" autocomplete="email" required><p class="field__error" data-error-for="correo"></p></div>
-<div class="field" data-k="telefono" data-label="Otro teléfono (opcional)"><label for="f-telefono">Otro teléfono (opcional)</label><input class="input" id="f-telefono" name="telefono" type="tel" autocomplete="tel"><p class="field__error" data-error-for="telefono"></p></div>
-<div class="field" data-k="documento" data-label="Documento de identidad (opcional)"><label for="f-documento">Documento de identidad (opcional)</label><input class="input" id="f-documento" name="documento" type="text" autocomplete="off" inputmode="text" aria-describedby="f-documento-h"><p class="field__hint" id="f-documento-h">Ejemplo: C.C. 12345678. Si prefieres, te lo pedimos por llamada.</p><p class="field__error" data-error-for="documento"></p></div>
-<div class="field" data-k="nacimiento" data-label="Fecha de nacimiento (opcional)"><label for="f-nacimiento">Fecha de nacimiento (opcional)</label><input class="input" id="f-nacimiento" name="nacimiento" type="date" autocomplete="bday" max="2026-12-16"><p class="field__error" data-error-for="nacimiento"></p></div>
-<fieldset class="field choice-grid" data-k="sexo" data-label="Sexo (opcional)"><legend>Sexo (opcional)</legend><label class="choice"><input type="radio" name="sexo" value="Femenino"><span>Femenino</span></label><label class="choice"><input type="radio" name="sexo" value="Masculino"><span>Masculino</span></label><p class="field__error" data-error-for="sexo"></p></fieldset>
-<div class="field" data-k="direccion" data-label="Dirección y lugar de residencia (opcional)"><label for="f-direccion">Dirección y lugar de residencia (opcional)</label><textarea class="textarea" id="f-direccion" name="direccion" rows="2" placeholder="Ejemplo: calle 20 # 40-123, apto 2, torre 1. Barranquilla."></textarea><p class="field__error" data-error-for="direccion"></p></div></div>
+<div class="field" data-k="tipo_id" data-label="Tipo de identificación"><label for="f-tipo_id">Tipo de identificación</label><select class="input" id="f-tipo_id" name="tipo_id"><option value="">Elige una opción</option><option>Cédula de ciudadanía</option><option>Cédula de extranjería</option><option>Pasaporte</option><option>NIT</option><option>Otro</option></select><p class="field__error" data-error-for="tipo_id"></p></div>
+<div class="field" data-k="documento" data-label="Número de identificación"><label for="f-documento">Número de identificación</label><input class="input" id="f-documento" name="documento" type="text" autocomplete="off" inputmode="text" aria-describedby="f-documento-h"><p class="field__hint" id="f-documento-h">Si prefieres, te lo pedimos por llamada.</p><p class="field__error" data-error-for="documento"></p></div>
+<div class="field" data-k="nacimiento" data-label="Fecha de nacimiento"><label for="f-nacimiento">Fecha de nacimiento</label><input class="input" id="f-nacimiento" name="nacimiento" type="date" autocomplete="bday" max="2026-12-16"><p class="field__error" data-error-for="nacimiento"></p></div>
+<div class="field" data-k="direccion" data-label="Dirección de residencia"><label for="f-direccion">Dirección de residencia</label><input class="input" id="f-direccion" name="direccion" type="text" autocomplete="street-address"><p class="field__error" data-error-for="direccion"></p></div>
+<div class="field" data-k="ciudad" data-label="Ciudad"><label for="f-ciudad">Ciudad</label><input class="input" id="f-ciudad" name="ciudad" type="text" autocomplete="address-level2"><p class="field__error" data-error-for="ciudad"></p></div></div>
         </section>
         <section class="cot-step" data-step="1" hidden aria-labelledby="paso-1">
           <h2 id="paso-1">Tu situación</h2>
-          <p class="cot-step__intro">Información básica sobre tu situación familiar y económica, para ubicar mejor tu realidad.</p>
-          <div class="cot-fields"><div class="field" data-k="estudios_ocupacion" data-label="¿Qué estudios tienes y a qué te dedicas?"><label for="f-estudios_ocupacion">¿Qué estudios tienes y a qué te dedicas?</label><input class="input" id="f-estudios_ocupacion" name="estudios_ocupacion" type="text" autocomplete="off"><p class="field__error" data-error-for="estudios_ocupacion"></p></div>
-<div class="field" data-k="ingreso" data-label="¿Cuál es tu ingreso mensual promedio?"><label for="f-ingreso">¿Cuál es tu ingreso mensual promedio?</label><input class="input" id="f-ingreso" name="ingreso" type="text" autocomplete="off" inputmode="numeric" placeholder="$"><p class="field__error" data-error-for="ingreso"></p></div>
-<div class="field" data-k="dependientes" data-label="¿Tienes dependientes económicos?"><label for="f-dependientes">¿Tienes dependientes económicos?</label><textarea class="textarea" id="f-dependientes" name="dependientes" rows="2"></textarea><p class="field__error" data-error-for="dependientes"></p></div>
-<div class="field" data-k="familia" data-label="¿Cómo es tu composición familiar, con sus edades?"><label for="f-familia">¿Cómo es tu composición familiar, con sus edades?</label><textarea class="textarea" id="f-familia" name="familia" rows="2"></textarea><p class="field__error" data-error-for="familia"></p></div></div>
+          <p class="cot-step__intro">Información básica para ubicar mejor tu realidad.</p>
+          <div class="cot-fields"><div class="field" data-k="ocupacion" data-label="Ocupación"><label for="f-ocupacion">Ocupación</label><input class="input" id="f-ocupacion" name="ocupacion" type="text" autocomplete="off"><p class="field__error" data-error-for="ocupacion"></p></div>
+<div class="field" data-k="ingresos" data-label="Ingresos aproximados mensuales"><label for="f-ingresos">Ingresos aproximados mensuales</label><input class="input" id="f-ingresos" name="ingresos" type="text" autocomplete="off" inputmode="numeric" placeholder="$"><p class="field__error" data-error-for="ingresos"></p></div>
+<div class="field" data-k="eps" data-label="EPS"><label for="f-eps">EPS</label><input class="input" id="f-eps" name="eps" type="text" autocomplete="off"><p class="field__error" data-error-for="eps"></p></div></div>
         </section>
-        <section class="cot-step" data-step="2" hidden aria-labelledby="paso-2">
-          <h2 id="paso-2">Hábitos</h2>
-          <p class="cot-step__intro">El estrés y la forma de moverte influyen en el riesgo y ayudan a cotizar mejor.</p>
-          <div class="cot-fields"><fieldset class="field choice-grid" data-k="movilidad" data-label="¿Cómo te movilizas?"><legend>¿Cómo te movilizas?</legend><label class="choice"><input type="radio" name="movilidad" value="Carro particular"><span>Carro particular</span></label><label class="choice"><input type="radio" name="movilidad" value="Servicio público"><span>Servicio público</span></label><label class="choice"><input type="radio" name="movilidad" value="Bicicleta"><span>Bicicleta</span></label><label class="choice"><input type="radio" name="movilidad" value="Moto"><span>Moto</span></label><p class="field__error" data-error-for="movilidad"></p></fieldset>
-<fieldset class="field choice-grid" data-k="estres" data-label="¿Cómo te afecta el estrés?"><legend>¿Cómo te afecta el estrés?</legend><label class="choice"><input type="radio" name="estres" value="No me afecta"><span>No me afecta</span></label><label class="choice"><input type="radio" name="estres" value="Me afecta algo"><span>Me afecta algo</span></label><label class="choice"><input type="radio" name="estres" value="Me afecta mucho"><span>Me afecta mucho</span></label><p class="field__error" data-error-for="estres"></p></fieldset></div>
-        </section>
-        <section class="cot-step" data-step="3" hidden aria-labelledby="paso-3">
-          <h2 id="paso-3">Salud</h2>
-          <p class="cot-step__intro">El índice de masa corporal se calcula con tu peso y tu estatura. Son datos sensibles: responder es opcional y solo los usamos para cotizar tu seguro.</p>
-          <div class="cot-fields"><div class="field" data-k="peso" data-label="¿Cuánto pesas? (kg, opcional)"><label for="f-peso">¿Cuánto pesas? (kg, opcional)</label><input class="input" id="f-peso" name="peso" type="number" autocomplete="off" inputmode="decimal" placeholder="Ejemplo: 70" min="0" step="any"><p class="field__error" data-error-for="peso"></p></div>
-<div class="field" data-k="estatura" data-label="¿Cuánto mides? (cm, opcional)"><label for="f-estatura">¿Cuánto mides? (cm, opcional)</label><input class="input" id="f-estatura" name="estatura" type="number" autocomplete="off" inputmode="numeric" placeholder="Ejemplo: 170" min="0" step="any"><p class="field__error" data-error-for="estatura"></p></div></div>
-        </section>
-          <section class="cot-step" data-step="4" hidden aria-labelledby="paso-final">
+          <section class="cot-step" data-step="2" hidden aria-labelledby="paso-final">
             <h2 id="paso-final">Autorización</h2>
             <p class="cot-step__intro">Casi listo. Para enviar tu solicitud necesitamos tu autorización.</p>
             <div class="hp" aria-hidden="true" style="position:absolute;left:-9999px;height:0;overflow:hidden"><label>No llenar este campo<input type="text" name="sitio_web" tabindex="-1" autocomplete="off"></label></div>
             <label class="consent"><input type="checkbox" name="autorizacion" data-label="Autorizó tratamiento de datos"><span>Autorizo a Agencia de Seguros Angopi Ltda. a tratar mis datos personales para cotizar y gestionar mi seguro, según la <a href="../../politica-de-datos/" target="_blank" rel="noopener">política de tratamiento de datos</a>. Puedo pedir que los actualicen o los eliminen escribiendo a info@angopi.co.</span></label>
             <p class="field__error" data-error-for="autorizacion"></p>
-            <label class="consent"><input type="checkbox" name="autorizacion_sensibles" data-label="Autorizó datos sensibles"><span>Entiendo que el peso, la estatura y el estrés son datos sensibles, que responderlos es opcional y que los usarán solo para cotizar mi seguro.</span></label>
+            <label class="consent"><input type="checkbox" name="autorizacion_sensibles" data-label="Autorizó datos sensibles"><span>Entiendo que la EPS y mi plan de salud son datos sensibles, que responderlos es opcional y que los usarán solo para cotizar mi seguro.</span></label>
           </section>
           <div class="cot-nav">
             <button class="btn btn--outline" type="button" data-prev hidden>Atrás</button>
