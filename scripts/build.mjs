@@ -1,6 +1,6 @@
 // Generador estático de ANGOPI. Sin dependencias: `node scripts/build.mjs`.
 // Lee src/pages/*.html (con front matter) y escribe el sitio listo en la raíz del repo.
-import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, cpSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
@@ -8,12 +8,22 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'src');
 
+// Modo producción: `node scripts/build.mjs --prod` genera el sitio para www.angopi.co
+// en la carpeta dist/ (lista para subir al cPanel) y NO toca la vista previa de GitHub Pages.
+const PROD = process.argv.includes('--prod');
+const OUT = PROD ? join(ROOT, 'dist') : ROOT;
+
 // ---------------------------------------------------------------------------
 // Configuración del sitio
 // ---------------------------------------------------------------------------
 const SITE = {
-  // Cambiar a 'https://www.angopi.co/' cuando el sitio se publique en el dominio propio.
-  url: 'https://theo272004.github.io/angopi-seguros/',
+  // Vista previa (GitHub Pages) por defecto; con --prod, el dominio propio.
+  url: PROD ? 'https://www.angopi.co/' : 'https://theo272004.github.io/angopi-seguros/',
+  // Google Search Console (meta de verificación; el registro DNS TXT va en el cPanel).
+  gscToken: 'VScJFq8UTmMBH7XT67ohf1GYnYKnMDzL9QqiSV4Wf9E',
+  // Google Analytics 4: ID de medición «G-XXXXXXXXXX». Vacío = no se carga nada.
+  // Solo se activa en producción, para no mezclar la vista previa con los datos reales.
+  gaId: '',
   name: 'Angopi Agencia de Seguros',
   legalName: 'Agencia de Seguros Angopi Ltda.',
   nit: '900.297.260-8',
@@ -389,6 +399,9 @@ function layout(meta, body, ctx) {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700&family=Roboto+Mono:wght@700&display=swap">
   <link rel="stylesheet" href="${root}assets/css/styles.css?v=${SITE.version}">
+  ${SITE.gscToken ? `<meta name="google-site-verification" content="${SITE.gscToken}">` : ''}
+  ${PROD && SITE.gaId ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${SITE.gaId}"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${SITE.gaId}');</script>` : ''}
   ${jsonld}
 </head>
 <body>
@@ -494,20 +507,20 @@ for (const f of files) {
   const isNotFound = f === '404.html';
   const ctx = { root: isNotFound ? SITE.url : rootFor(path), path, absolute: isNotFound };
   const html = layout(meta, render(body, ctx), ctx);
-  const outFile = isNotFound ? join(ROOT, '404.html') : join(ROOT, path, 'index.html');
+  const outFile = isNotFound ? join(OUT, '404.html') : join(OUT, path, 'index.html');
   mkdirSync(dirname(outFile), { recursive: true });
   writeFileSync(outFile, html);
   if (!meta.noindex) sitemap.push({ loc: SITE.url + path, priority: path === '' ? '1.0' : '0.8' });
-  console.log('✓', outFile.replace(ROOT, '').replace(/\\/g, '/'));
+  console.log('✓', outFile.replace(OUT, '').replace(/\\/g, '/'));
 }
 
 // Redirecciones de URLs antiguas
 for (const [from, anchor] of Object.entries(LEGACY)) {
   const target = SITE.url + anchor;
   const to = (rootFor(dirname(from).replace(/^\.$/, '')) || './') + anchor;
-  mkdirSync(dirname(join(ROOT, from)), { recursive: true });
+  mkdirSync(dirname(join(OUT, from)), { recursive: true });
   writeFileSync(
-    join(ROOT, from),
+    join(OUT, from),
     `<!doctype html>
 <html lang="es-CO">
 <head>
@@ -528,16 +541,16 @@ for (const [from, anchor] of Object.entries(LEGACY)) {
 
 sitemap.sort((a, b) => a.loc.localeCompare(b.loc));
 writeFileSync(
-  join(ROOT, 'sitemap.xml'),
+  join(OUT, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${sitemap.map((u) => `  <url><loc>${u.loc}</loc><changefreq>monthly</changefreq><priority>${u.priority}</priority></url>`).join('\n')}
 </urlset>
 `,
 );
-writeFileSync(join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}sitemap.xml\n`);
+writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}sitemap.xml\n`);
 writeFileSync(
-  join(ROOT, 'site.webmanifest'),
+  join(OUT, 'site.webmanifest'),
   JSON.stringify(
     {
       name: SITE.name,
@@ -556,3 +569,10 @@ writeFileSync(
   ) + '\n',
 );
 console.log('✓ sitemap.xml, robots.txt, site.webmanifest');
+
+if (PROD) {
+  for (const d of ['assets', 'files']) cpSync(join(ROOT, d), join(OUT, d), { recursive: true });
+  cpSync(join(ROOT, 'favicon.ico'), join(OUT, 'favicon.ico'));
+  cpSync(join(ROOT, 'scripts/htaccess.txt'), join(OUT, '.htaccess'));
+  console.log('✓ dist/ listo para subir a public_html (assets, favicon, .htaccess)');
+}
