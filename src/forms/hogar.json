@@ -2,7 +2,12 @@
   "id": "hogar",
   "path": "cotizar/hogar/",
   "nav": "personas",
-  "crumbs": [["Personas", "personas/#hogar"]],
+  "crumbs": [
+    [
+      "Personas",
+      "personas/#hogar"
+    ]
+  ],
   "crumb": "Cotizar seguro de hogar",
   "title": "Cotizar seguro de hogar | Angopi",
   "ogTitle": "Cotiza tu seguro de hogar | Angopi",
@@ -17,52 +22,244 @@
       "title": "Tus datos",
       "intro": "La información del tomador del seguro, para personalizar tu cotización.",
       "fields": [
-        { "k": "nombre", "label": "Nombre o razón social", "type": "text", "required": true, "autocomplete": "name" },
-        { "k": "celular", "label": "Celular o WhatsApp", "type": "tel", "required": true, "autocomplete": "tel", "placeholder": "+57" },
-        { "k": "correo", "label": "Correo electrónico", "type": "email", "required": true, "autocomplete": "email" },
-        { "k": "documento", "label": "Número de identificación (opcional)", "type": "text", "hint": "Si prefieres, te lo pedimos por llamada.", "inputmode": "text" },
-        { "k": "nacimiento", "label": "Fecha de nacimiento (opcional)", "type": "date", "autocomplete": "bday" }
+        {
+          "k": "nombre",
+          "label": "Nombre o razón social",
+          "type": "text",
+          "required": true,
+          "autocomplete": "name"
+        },
+        {
+          "k": "celular",
+          "label": "Celular o WhatsApp",
+          "type": "tel",
+          "required": true,
+          "autocomplete": "tel",
+          "placeholder": "+57"
+        },
+        {
+          "k": "correo",
+          "label": "Correo electrónico",
+          "type": "email",
+          "required": true,
+          "autocomplete": "email"
+        },
+        {
+          "k": "documento",
+          "label": "Número de identificación (opcional)",
+          "type": "text",
+          "hint": "Si prefieres, te lo pedimos por llamada.",
+          "inputmode": "text"
+        },
+        {
+          "k": "nacimiento",
+          "label": "Fecha de nacimiento (opcional)",
+          "type": "date",
+          "autocomplete": "bday"
+        }
       ]
     },
     {
       "title": "Tu inmueble",
       "intro": "La información de la vivienda que quieres asegurar.",
       "fields": [
-        { "k": "direccion", "label": "Dirección del inmueble", "type": "text", "required": true, "autocomplete": "street-address", "placeholder": "Ejemplo: calle 20 # 40-123, apto 2" },
-        { "k": "ciudad", "label": "Ciudad o municipio", "type": "text", "required": true, "autocomplete": "address-level2" },
-        { "k": "tipo_inmueble", "label": "Tipo de inmueble", "type": "radio", "options": ["Casa", "Apartamento", "Casa en conjunto cerrado"] },
-        { "k": "uso", "label": "Uso", "type": "radio", "options": ["Propietario y habita", "Arriendo"] },
-        { "k": "estrato", "label": "Estrato", "type": "select", "options": ["1", "2", "3", "4", "5", "6", "Rural / no tiene"] },
-        { "k": "anio", "label": "Año de construcción", "type": "number", "inputmode": "numeric", "placeholder": "Ejemplo: 2015" },
-        { "k": "area", "label": "Área construida (m²)", "type": "number", "inputmode": "decimal" },
-        { "k": "vigilancia", "label": "Tipo de vigilancia", "type": "checkbox", "options": ["Seguridad privada", "Circuito cerrado de TV", "Alarma", "Cámara de seguridad", "Celaduría", "Ninguna de las anteriores"] },
-        { "k": "vigilancia_otra", "label": "Otro tipo de vigilancia (opcional)", "type": "text" },
-        { "k": "pisos_edificio", "label": "Número total de pisos del edificio", "type": "number", "inputmode": "numeric" },
-        { "k": "sotanos", "label": "Número total de sótanos", "type": "number", "inputmode": "numeric" },
-        { "k": "piso_apto", "label": "Piso del apartamento", "type": "number", "inputmode": "numeric" }
+        {
+          "k": "direccion",
+          "label": "Dirección del inmueble",
+          "type": "text",
+          "required": true,
+          "autocomplete": "street-address",
+          "placeholder": "Ejemplo: calle 20 # 40-123, apto 2"
+        },
+        {
+          "k": "ciudad",
+          "label": "Ciudad o municipio",
+          "type": "text",
+          "required": true,
+          "autocomplete": "address-level2"
+        },
+        {
+          "k": "tipo_inmueble",
+          "label": "Tipo de inmueble",
+          "type": "radio",
+          "options": [
+            "Casa",
+            "Casa en conjunto cerrado",
+            "Apartamento",
+            "Otro"
+          ]
+        },
+        {
+          "k": "uso",
+          "label": "Uso",
+          "type": "radio",
+          "options": [
+            "Propietario y habita",
+            "Arriendo"
+          ]
+        },
+        {
+          "k": "estrato",
+          "label": "Estrato",
+          "type": "select",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "Rural / no tiene"
+          ]
+        },
+        {
+          "k": "anio",
+          "label": "Año de construcción",
+          "type": "number",
+          "inputmode": "numeric",
+          "placeholder": "Ejemplo: 2015"
+        },
+        {
+          "k": "area",
+          "label": "Área construida (m²)",
+          "type": "number",
+          "inputmode": "decimal"
+        },
+        {
+          "k": "vigilancia",
+          "label": "Tipo de vigilancia",
+          "type": "checkbox",
+          "options": [
+            "Seguridad privada",
+            "Circuito cerrado de TV",
+            "Alarma",
+            "Cámara de seguridad",
+            "Celaduría",
+            "Ninguna de las anteriores"
+          ]
+        },
+        {
+          "k": "vigilancia_otra",
+          "label": "Otro tipo de vigilancia (opcional)",
+          "type": "text"
+        },
+        {
+          "k": "pisos_edificio",
+          "label": "Número total de pisos del edificio",
+          "type": "number",
+          "inputmode": "numeric"
+        },
+        {
+          "k": "sotanos",
+          "label": "Número total de sótanos",
+          "type": "number",
+          "inputmode": "numeric"
+        },
+        {
+          "k": "piso_apto",
+          "label": "Piso del apartamento",
+          "type": "number",
+          "inputmode": "numeric"
+        }
       ]
     },
     {
       "title": "Valores y contenidos",
-      "intro": "Al contratar la póliza de hogar se entrega un valor total de contenidos por rubro. Pon valores aproximados en pesos; si un rubro supera los límites que se indican, descríbelo y tu asesor te pedirá después las facturas o avalúos.",
+      "intro": "Aquí van los valores asegurables del inmueble y de lo que hay dentro. Al contratar la póliza de hogar se entrega un valor total de contenidos por rubro (muebles y enseres, equipos eléctricos y electrónicos, contenidos especiales y equipos móviles y portátiles). Cuando un rubro supera el límite, hay que especificarlo y relacionar esos contenidos.",
       "fields": [
-        { "k": "valor_inmueble", "label": "Valor del inmueble", "type": "text", "inputmode": "numeric", "placeholder": "$" },
-        { "k": "valor_muebles", "label": "Valor global de muebles y enseres", "type": "text", "inputmode": "numeric", "placeholder": "$" },
-        { "k": "valor_electronicos", "label": "Valor global de equipos electrónicos", "type": "text", "inputmode": "numeric", "placeholder": "$", "hint": "Suma de todos los equipos eléctricos y electrónicos: televisores, lavadoras, aires acondicionados, computadores, equipos de sonido, etc." },
-        { "k": "valor_moviles", "label": "Valor de equipos móviles o portátiles", "type": "textarea", "rows": 3, "hint": "Valor individual y discriminado de elementos con cobertura fuera de la vivienda: cámara especial, bicicleta, computador portátil, etc." },
-        { "k": "contenido_fijo", "label": "Contenido fijo de más de $10.000.000", "type": "textarea", "rows": 3, "hint": "Bienes tuyos o de quienes viven contigo (o de tu personal doméstico) dentro de la vivienda que superen $10.000.000 cada uno. Ejemplo: mesa de comedor marca X, valor $12.000.000." },
-        { "k": "contenido_moviles_altos", "label": "Contenido móvil de más de $8.000.000", "type": "textarea", "rows": 2 },
-        { "k": "joyas", "label": "Joyas de más de $2.000.000", "type": "textarea", "rows": 2 },
-        { "k": "obras_arte", "label": "Obras de arte de más de $2.000.000", "type": "textarea", "rows": 2, "hint": "Para los bienes que superen estos límites, tu asesor te pedirá por un canal seguro las facturas de compra o los avalúos. No los subas aquí." }
+        {
+          "k": "valor_inmueble",
+          "label": "Valor del inmueble",
+          "type": "text",
+          "inputmode": "numeric",
+          "placeholder": "$",
+          "hint": "Valor comercial de tu hogar."
+        },
+        {
+          "k": "valor_muebles",
+          "label": "Valor global de muebles y enseres",
+          "type": "text",
+          "inputmode": "numeric",
+          "placeholder": "$",
+          "hint": "Valor sumado de muebles, sofás, sillas, mesas, ropa de cama, ropa de uso personal, utensilios de cocina, libros, etc."
+        },
+        {
+          "k": "valor_electronicos",
+          "label": "Valor global de equipos electrónicos",
+          "type": "text",
+          "inputmode": "numeric",
+          "placeholder": "$",
+          "hint": "Valor sumado de todos los equipos eléctricos y electrónicos: televisores, lavadoras, aires acondicionados, computadores, equipos de sonido, etc."
+        },
+        {
+          "k": "valor_moviles",
+          "label": "Valor de equipos móviles o portátiles",
+          "type": "textarea",
+          "rows": 3,
+          "hint": "Valor individual y discriminado de elementos que quieres que tengan cobertura fuera de la vivienda: cámara especial, bicicleta, computador portátil, etc."
+        },
+        {
+          "k": "contenido_fijo",
+          "label": "Contenido fijo de más de $10.000.000",
+          "type": "textarea",
+          "rows": 3,
+          "hint": "Relaciona los bienes tuyos, de tus familiares que conviven contigo o de tu personal doméstico, que estén dentro del inmueble, se usen en la actividad familiar y superen $10.000.000 cada uno. No incluye contenidos móviles, portátiles ni joyas. Ejemplo: mesa de comedor marca X, valor $12.000.000; TV marca X, año X, valor $15.000.000."
+        },
+        {
+          "k": "contenidos_moviles",
+          "label": "Contenidos móviles y portátiles de más de $2.000.000",
+          "type": "textarea",
+          "rows": 3,
+          "hint": "Bienes que por su naturaleza se pueden usar fuera de la vivienda: bicicletas, cámaras, tablets, videojuegos, computadores portátiles, instrumentos musicales, etc. Los que superen $8.000.000 necesitan factura o avalúo. Ejemplo: computador marca X, año X, valor $12.000.000 (adjunto factura)."
+        },
+        {
+          "k": "joyas",
+          "label": "Joyas de más de $2.000.000",
+          "type": "textarea",
+          "rows": 2,
+          "hint": "Objetos de oro, plata o platino, perlas o piedras preciosas que sirvan de adorno, incluidos los relojes de uso personal. Un juego de joyas cuenta como un solo objeto. Necesitan factura o avalúo. Ejemplo: reloj marca X, valor $4.000.000."
+        },
+        {
+          "k": "obras_arte",
+          "label": "Obras de arte de más de $2.000.000",
+          "type": "textarea",
+          "rows": 2,
+          "hint": "Estatuas, frescos, pieles, colecciones, antigüedades y muebles con especial valor artístico, científico o histórico. Necesitan factura o avalúo."
+        },
+        {
+          "k": "soportes",
+          "label": "Facturas o avalúos",
+          "type": "radio",
+          "options": [
+            "Los tengo y se los envío a mi asesor",
+            "Aún no los tengo"
+          ],
+          "hint": "Para lo que supere estos límites (contenido móvil de más de $8.000.000, joyas y obras de arte de más de $2.000.000) tu asesor te pedirá por un canal seguro las facturas de compra o los avalúos. No se suben en este formulario."
+        }
       ]
     },
     {
       "title": "Información adicional",
       "intro": "Datos que en algunos casos son importantes para la cotización.",
       "fields": [
-        { "k": "entidad_financiera", "label": "Entidad financiera (si tienes un crédito sobre la vivienda)", "type": "text", "hint": "Si compraste la vivienda con un crédito, el banco aparece como beneficiario oneroso." },
-        { "k": "duracion_credito", "label": "Duración faltante del crédito (meses)", "type": "number", "inputmode": "numeric" },
-        { "k": "info_adicional", "label": "¿Qué otra información te gustaría darnos?", "type": "textarea", "rows": 3 }
+        {
+          "k": "entidad_financiera",
+          "label": "Entidad financiera (si tienes un crédito sobre la vivienda)",
+          "type": "text",
+          "hint": "Si compraste la vivienda con un crédito, el banco aparece como beneficiario oneroso."
+        },
+        {
+          "k": "duracion_credito",
+          "label": "Duración faltante del crédito (meses)",
+          "type": "number",
+          "inputmode": "numeric"
+        },
+        {
+          "k": "info_adicional",
+          "label": "¿Qué otra información te gustaría darnos?",
+          "type": "textarea",
+          "rows": 3
+        }
       ]
     }
   ]

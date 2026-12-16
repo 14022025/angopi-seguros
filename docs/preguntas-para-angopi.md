@@ -10,7 +10,7 @@ Para cerrar el flujo de datos del sitio. Marcar cada una cuando se responda.
 ## Formularios que existen en la cuenta de Angopi (según el video del 16 dic)
 Cotización: **Hogar** (71 respuestas), **Pyme** (20), **Vida** (15), **Salud** (1), **Daños y Lucro**. Otros: «Actualización Estratégica de Información – Programa Integral de Seguros», «Formulario de información», «Formulario límites de contenidos» (2023, ya incluido dentro de Hogar), «Encuesta de satisfacción» (para funcionarios de Angopi) y copias antiguas de Vida y Hogar.
 - [x] **Hogar** y **Vida** ya están rehechos en la página (`/cotizar/hogar/`, `/cotizar/vida/`).
-- [ ] ¿**Pyme**, **Salud** y **Daños y Lucro** van en la página? Falta leer sus preguntas completas.
+- [ ] ¿**Pyme**, **Salud** y **Daños y Lucro** van en la página? Falta leer sus preguntas completas: que el dueño, en cada formulario, abra ⋮ → **Imprimir** → guardar como PDF y los envíe, o que dé acceso de **Editor** a kaivastudio30@gmail.com.
 - [ ] ¿La «Actualización Estratégica» (para clientes actuales) y la «Encuesta de satisfacción» (interna) van en el sitio público o se quedan como formularios internos?
 - [ ] La autorización actual dice que Angopi «queda autorizada… a no ser que Usted nos manifieste lo contrario». Es una autorización por silencio. El sitio nuevo usa una casilla que la persona marca (autorización expresa). Que el asesor legal confirme el texto.
 - [ ] Archivos que hoy piden los formularios (avalúos y facturas en Hogar; Cámara de Comercio, RUT, cédula del representante y estados financieros en Pyme): en el sitio no se suben, el asesor los pide por canal seguro. ¿Confirman?
