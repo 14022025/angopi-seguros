@@ -23,7 +23,7 @@ const SITE = {
   gscToken: 'VScJFq8UTmMBH7XT67ohf1GYnYKnMDzL9QqiSV4Wf9E',
   // Google Analytics 4: ID de medición «G-XXXXXXXXXX». Vacío = no se carga nada.
   // Solo se activa en producción, para no mezclar la vista previa con los datos reales.
-  gaId: '',
+  gaId: 'G-SLN7QYLVXN',
   name: 'Angopi Agencia de Seguros',
   legalName: 'Agencia de Seguros Angopi Ltda.',
   nit: '900.297.260-8',
