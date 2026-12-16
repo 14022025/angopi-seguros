@@ -10,11 +10,11 @@
 - [ ] Google Maps: web, horario y fotos en la ficha; reseñas reales (fase 2: páginas por búsqueda grande).
 
 **Cuenta de Angopi / cPanel (con OK)**
-- [ ] `public_html/.htaccess` a permisos 0644 (hoy 0444).
-- [ ] Cuenta FTP `deploy@angopi.co` con directorio `public_html`.
+- [x] `public_html/.htaccess` a permisos 0644 (hecho el 16 dic).
+- [ ] Cuenta FTP `deploy@angopi.co` con directorio `public_html` (campos llenos; falta generar la contraseña y pulsar Crear).
 - [ ] Verificar Search Console (propiedad `angopi.co`).
 - [ ] Google Form de Hogar en "Restringido" (urgente, 71 respuestas con identificación).
-- [ ] DMARC: TXT `_dmarc` = `v=DMARC1; p=none; rua=mailto:angopi.ltda@gmail.com`.
+- [ ] DMARC (después del lanzamiento): un Gmail no recibe reportes de `angopi.co`. Crear el buzón `dmarc@angopi.co` y publicar TXT `_dmarc` = `v=DMARC1; p=none; rua=mailto:dmarc@angopi.co`.
 
 **Ronald (técnico)**
 - [ ] Mover o borrar `19052025.zip` (152 MB, público) y decidir sobre `old/` (WordPress 2021, PHP 7.0).
