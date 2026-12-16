@@ -17,7 +17,8 @@ tú/Claude → rama → pull request → main
 2. En GitHub (Settings → Secrets and variables → Actions):
    - Secrets: `FTP_SERVER` (por ejemplo `ftp.angopi.co`), `FTP_USERNAME`, `FTP_PASSWORD`.
    - Variable `DEPLOY_ACTIVO` = `true` (para pausar, ponerla en `false`).
-   - Variable opcional `FTP_DIR` si no es `/public_html/`.
+   - Variable `FTP_DIR`: si la cuenta FTP ya arranca dentro de `public_html` (como `cpanel@angopi.co`), poner `/`; si arranca en la carpeta personal, dejar `/public_html/`.
+   - El `.htaccess` de `public_html` hoy es de solo lectura (0444): antes del primer despliegue hay que dejarlo en 0644 (Administrador de archivos → Permisos). El nuestro ya incluye el bloque de PHP 7.0 del hosting.
 3. Probar con Actions → *Publicar en angopi.co* → **Run workflow**.
 
 Las contraseñas nunca van en el repositorio ni en el chat: solo como Secrets de GitHub.
