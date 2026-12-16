@@ -415,6 +415,26 @@
     });
   });
 
+  // Medición de clics hacia proveedores, formularios, citas y WhatsApp (solo si Analytics está cargado)
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-tipo]');
+    if (!a || typeof window.gtag !== 'function') return;
+    var destino = '';
+    try { destino = new URL(a.href).hostname; } catch (err) { /* sin destino */ }
+    window.gtag('event', 'clic_' + a.getAttribute('data-tipo'), {
+      destino: destino, texto: (a.textContent || '').trim().slice(0, 60), pagina: location.pathname,
+    });
+  });
+
+  // /contacto/?necesidad=hogar|vida|auto|arriendo|empresa|otro deja marcada la opción
+  (function () {
+    var q = new URLSearchParams(location.search).get('necesidad');
+    var mapa = { auto: 'Mi carro o moto', vida: 'Mi vida o mi salud', salud: 'Mi vida o mi salud', hogar: 'Mi hogar', arriendo: 'Un arriendo', empresa: 'Mi empresa', otro: 'Otra cosa' };
+    if (!q || !mapa[q]) return;
+    var radio = document.querySelector('form[data-whatsapp] input[name="necesidad"][value="' + mapa[q] + '"]');
+    if (radio) radio.checked = true;
+  })();
+
   // Formularios que arman un mensaje de WhatsApp
   var forms = document.querySelectorAll('form[data-whatsapp]');
   Array.prototype.forEach.call(forms, function (form) {

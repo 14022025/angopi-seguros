@@ -263,6 +263,20 @@ function render(html, ctx) {
   }
   const left = out.match(/\{\{[^}]+\}\}/);
   if (left) throw new Error(`Marcador sin resolver en ${ctx.path}: ${left[0]}`);
+  // Enlaces que salen a terceros: se marcan para Google (sponsored) y para medir clics (data-tipo).
+  const TIPOS = [
+    [/^https:\/\/(www\.suraenlinea\.com|surafinancia\.com\.co|angopi\.co\.agentemotor\.com)\//, 'proveedor'],
+    [/^https:\/\/docs\.google\.com\/forms\//, 'formulario'],
+    [/^https:\/\/calendly\.com\//, 'cita'],
+    [/^https:\/\/wa\.me\//, 'whatsapp'],
+  ];
+  out = out.replace(/<a ([^>]*?)href="([^"]+)"([^>]*)>/g, (m, a, href, b) => {
+    const t = TIPOS.find(([re]) => re.test(href));
+    if (!t) return m;
+    let rest = `${a}href="${href}"${b}`;
+    if (t[1] === 'proveedor') rest = rest.replace(/rel="noopener"/, 'rel="sponsored noopener"');
+    return `<a data-tipo="${t[1]}" ${rest}>`;
+  });
   return out;
 }
 
