@@ -532,6 +532,123 @@ for (const f of files) {
   console.log('✓', outFile.replace(OUT, '').replace(/\\/g, '/'));
 }
 
+
+// ---------------------------------------------------------------------------
+// Formularios propios (src/forms/*.json): se guardan en la hoja de Angopi y avisan por correo
+// ---------------------------------------------------------------------------
+function formField(f) {
+  const id = `f-${f.k}`;
+  const req = f.required ? ' required' : '';
+  const reqAttr = f.required ? ' data-req="1"' : '';
+  const hint = f.hint ? `<p class="field__hint" id="${id}-h">${esc(f.hint)}</p>` : '';
+  const err = `<p class="field__error" data-error-for="${f.k}"></p>`;
+  const wrapAttrs = `data-k="${f.k}" data-label="${esc(f.label)}"${reqAttr}`;
+  const lab = esc(f.label) + (f.required ? ' <span class="req" aria-hidden="true">*</span>' : '');
+  const describe = f.hint ? ` aria-describedby="${id}-h"` : '';
+  if (f.type === 'radio') {
+    return `<fieldset class="field choice-grid" ${wrapAttrs}><legend>${lab}</legend>${f.options
+      .map((o) => `<label class="choice"><input type="radio" name="${f.k}" value="${esc(o)}"><span>${esc(o)}</span></label>`)
+      .join('')}${hint}${err}</fieldset>`;
+  }
+  if (f.type === 'checkbox') {
+    return `<fieldset class="field choice-grid" ${wrapAttrs}><legend>${lab}</legend>${f.options
+      .map((o) => `<label class="choice"><input type="checkbox" name="${f.k}" value="${esc(o)}"><span>${esc(o)}</span></label>`)
+      .join('')}${hint}${err}</fieldset>`;
+  }
+  let control;
+  if (f.type === 'textarea') {
+    control = `<textarea class="textarea" id="${id}" name="${f.k}" rows="${f.rows || 3}"${f.placeholder ? ` placeholder="${esc(f.placeholder)}"` : ''}${describe}${req}></textarea>`;
+  } else if (f.type === 'select') {
+    control = `<select class="input" id="${id}" name="${f.k}"${describe}${req}><option value="">Elige una opción</option>${f.options.map((o) => `<option>${esc(o)}</option>`).join('')}</select>`;
+  } else {
+    const type = ['tel', 'email', 'date', 'number'].includes(f.type) ? f.type : 'text';
+    const extra = [
+      f.autocomplete ? `autocomplete="${f.autocomplete}"` : 'autocomplete="off"',
+      f.inputmode ? `inputmode="${f.inputmode}"` : '',
+      f.placeholder ? `placeholder="${esc(f.placeholder)}"` : '',
+      type === 'number' ? 'min="0" step="any"' : '',
+      type === 'date' ? `max="${new Date().toISOString().slice(0, 10)}"` : '',
+    ].filter(Boolean).join(' ');
+    control = `<input class="input" id="${id}" name="${f.k}" type="${type}" ${extra}${describe}${req}>`;
+  }
+  return `<div class="field" ${wrapAttrs}><label for="${id}">${lab}</label>${control}${hint}${err}</div>`;
+}
+
+function formBody(def) {
+  const total = def.steps.length + 1;
+  const steps = def.steps
+    .map(
+      (st, i) => `
+        <section class="cot-step" data-step="${i}"${i ? ' hidden' : ''} aria-labelledby="paso-${i}">
+          <h2 id="paso-${i}">${esc(st.title)}</h2>
+          ${st.intro ? `<p class="cot-step__intro">${esc(st.intro)}</p>` : ''}
+          <div class="cot-fields">${st.fields.map(formField).join('\n')}</div>
+        </section>`,
+    )
+    .join('');
+  const sensitive = def.sensitiveNote
+    ? `<label class="consent"><input type="checkbox" name="autorizacion_sensibles" data-label="Autorizó datos sensibles"><span>${esc(def.sensitiveNote)}</span></label>`
+    : '';
+  return `
+<section class="frame page-hero" aria-labelledby="titulo">
+  <nav class="breadcrumbs" aria-label="Ruta de navegación"><ol><li><a href="{{root}}">Inicio</a></li>${(def.crumbs || [])
+    .map(([n, h]) => `<li><a href="{{root}}${h}">${esc(n)}</a></li>`)
+    .join('')}<li aria-current="page">${esc(def.crumb)}</li></ol></nav>
+  <h1 id="titulo"><span class="dim">${esc(def.h1Dim)}</span> ${esc(def.h1)}</h1>
+  <p class="lead">${esc(def.lead)}</p>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="panel">
+      <div class="card cot-card">
+        <p class="cot-intro">${esc(def.intro || '')}</p>
+        <form class="form cotizador" data-cotizador data-formulario="${def.id}" data-producto="${esc(def.producto)}" data-endpoint="{{site:formEndpoint}}" data-total="${total}" novalidate>
+          <div class="cot-progress" aria-hidden="true"><span class="cot-progress__bar"></span></div>
+          <p class="cot-count" data-cot-count aria-live="polite">Paso 1 de ${total}</p>
+          ${steps}
+          <section class="cot-step" data-step="${def.steps.length}" hidden aria-labelledby="paso-final">
+            <h2 id="paso-final">Autorización</h2>
+            <p class="cot-step__intro">Casi listo. Para enviar tu solicitud necesitamos tu autorización.</p>
+            <div class="hp" aria-hidden="true" style="position:absolute;left:-9999px;height:0;overflow:hidden"><label>No llenar este campo<input type="text" name="sitio_web" tabindex="-1" autocomplete="off"></label></div>
+            <label class="consent"><input type="checkbox" name="autorizacion" data-label="Autorizó tratamiento de datos"><span>Autorizo a Agencia de Seguros Angopi Ltda. a tratar mis datos personales para cotizar y gestionar mi seguro, según la <a href="{{root}}politica-de-datos/" target="_blank" rel="noopener">política de tratamiento de datos</a>. Puedo pedir que los actualicen o los eliminen escribiendo a {{site:email}}.</span></label>
+            <p class="field__error" data-error-for="autorizacion"></p>
+            ${sensitive}
+          </section>
+          <div class="cot-nav">
+            <button class="btn btn--outline" type="button" data-prev hidden>Atrás</button>
+            <button class="btn btn--dark" type="button" data-next>Siguiente</button>
+            <button class="btn btn--dark" type="submit" data-submit hidden>Enviar solicitud</button>
+          </div>
+          <p class="form-card__status" data-status role="status" aria-live="polite"></p>
+          <noscript><p class="notice">Este formulario necesita JavaScript. Escríbenos por <a href="{{wa:¡Hola! Quiero cotizar: ${esc(def.producto)}.}}">WhatsApp</a>.</p></noscript>
+        </form>
+        <div class="cot-done" data-done hidden tabindex="-1">
+          <h2>¡Listo, recibimos tu solicitud!</h2>
+          <p>Un asesor de Angopi revisará tu información y te contactará pronto con las opciones. Si es urgente, escríbenos por WhatsApp.</p>
+          <div class="btn-row"><a class="btn btn--dark" href="{{wa:¡Hola! Acabo de enviar mi solicitud de ${esc(def.producto)} desde la página.}}" target="_blank" rel="noopener">Escribir por WhatsApp</a><a class="btn btn--outline" href="{{root}}">Volver al inicio</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>`;
+}
+
+const formsDir = join(SRC, 'forms');
+if (existsSync(formsDir)) {
+  for (const f of readdirSync(formsDir).filter((x) => x.endsWith('.json'))) {
+    const def = JSON.parse(readFileSync(join(formsDir, f), 'utf8'));
+    const meta = { title: def.title, ogTitle: def.ogTitle, description: def.description, path: def.path, nav: def.nav, crumb: def.crumb, schema: 'home' };
+    const ctx = { root: rootFor(def.path), path: def.path, absolute: false };
+    const html = layout(meta, render(formBody(def), ctx), ctx);
+    const outFile = join(OUT, def.path, 'index.html');
+    mkdirSync(dirname(outFile), { recursive: true });
+    writeFileSync(outFile, html);
+    sitemap.push({ loc: SITE.url + def.path, priority: '0.7' });
+    console.log('✓', outFile.replace(OUT, '').replace(/\\/g, '/'));
+  }
+}
+
 // Redirecciones de URLs antiguas
 for (const [from, anchor] of Object.entries(LEGACY)) {
   const target = SITE.url + anchor;

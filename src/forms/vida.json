@@ -1,0 +1,58 @@
+{
+  "id": "vida",
+  "path": "cotizar/vida/",
+  "nav": "personas",
+  "crumbs": [["Personas", "personas/#vida"]],
+  "crumb": "Cotizar seguro de vida",
+  "title": "Cotizar seguro de vida | Angopi",
+  "ogTitle": "Cotiza tu seguro de vida | Angopi",
+  "description": "Cuéntanos lo básico y un asesor de Angopi cotiza tu seguro de vida con varias aseguradoras. Es gratis y sin compromiso.",
+  "producto": "Seguro de vida",
+  "h1Dim": "Cotiza tu",
+  "h1": "seguro de vida.",
+  "lead": "Con lo que nos cuentes, un asesor compara tu seguro de vida en varias aseguradoras y te escribe con las opciones. Es gratis y sin compromiso.",
+  "intro": "Entre más información nos des, mejor podemos evaluar tu situación. Lo que no quieras responder aquí, puedes decírselo después a tu asesor por llamada.",
+  "steps": [
+    {
+      "title": "Tus datos",
+      "intro": "Lo necesario para poder contactarte y personalizar tu cotización.",
+      "fields": [
+        { "k": "nombre", "label": "Nombre completo", "type": "text", "required": true, "autocomplete": "name" },
+        { "k": "celular", "label": "Celular o WhatsApp", "type": "tel", "required": true, "autocomplete": "tel", "placeholder": "+57" },
+        { "k": "correo", "label": "Correo electrónico", "type": "email", "required": true, "autocomplete": "email" },
+        { "k": "telefono", "label": "Otro teléfono (opcional)", "type": "tel", "autocomplete": "tel" },
+        { "k": "documento", "label": "Documento de identidad (opcional)", "type": "text", "hint": "Ejemplo: C.C. 12345678. Si prefieres, te lo pedimos por llamada.", "inputmode": "text" },
+        { "k": "nacimiento", "label": "Fecha de nacimiento (opcional)", "type": "date", "autocomplete": "bday" },
+        { "k": "sexo", "label": "Sexo (opcional)", "type": "radio", "options": ["Femenino", "Masculino"] },
+        { "k": "direccion", "label": "Dirección y lugar de residencia (opcional)", "type": "textarea", "rows": 2, "placeholder": "Ejemplo: calle 20 # 40-123, apto 2, torre 1. Barranquilla." }
+      ]
+    },
+    {
+      "title": "Tu situación",
+      "intro": "Información básica sobre tu situación familiar y económica, para ubicar mejor tu realidad.",
+      "fields": [
+        { "k": "estudios_ocupacion", "label": "¿Qué estudios tienes y a qué te dedicas?", "type": "text" },
+        { "k": "ingreso", "label": "¿Cuál es tu ingreso mensual promedio?", "type": "text", "inputmode": "numeric", "placeholder": "$" },
+        { "k": "dependientes", "label": "¿Tienes dependientes económicos?", "type": "textarea", "rows": 2 },
+        { "k": "familia", "label": "¿Cómo es tu composición familiar, con sus edades?", "type": "textarea", "rows": 2 }
+      ]
+    },
+    {
+      "title": "Hábitos",
+      "intro": "El estrés y la forma de moverte influyen en el riesgo y ayudan a cotizar mejor.",
+      "fields": [
+        { "k": "movilidad", "label": "¿Cómo te movilizas?", "type": "radio", "options": ["Carro particular", "Servicio público", "Bicicleta", "Moto"] },
+        { "k": "estres", "label": "¿Cómo te afecta el estrés?", "type": "radio", "options": ["No me afecta", "Me afecta algo", "Me afecta mucho"], "sensitive": true }
+      ]
+    },
+    {
+      "title": "Salud",
+      "intro": "El índice de masa corporal se calcula con tu peso y tu estatura. Son datos sensibles: responder es opcional y solo los usamos para cotizar tu seguro.",
+      "fields": [
+        { "k": "peso", "label": "¿Cuánto pesas? (kg, opcional)", "type": "number", "inputmode": "decimal", "placeholder": "Ejemplo: 70", "sensitive": true },
+        { "k": "estatura", "label": "¿Cuánto mides? (cm, opcional)", "type": "number", "inputmode": "numeric", "placeholder": "Ejemplo: 170", "sensitive": true }
+      ]
+    }
+  ],
+  "sensitiveNote": "Entiendo que el peso, la estatura y el estrés son datos sensibles, que responderlos es opcional y que los usarán solo para cotizar mi seguro."
+}
