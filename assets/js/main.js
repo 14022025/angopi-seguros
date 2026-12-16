@@ -468,6 +468,19 @@
       if (ciudad) lines.push('Ciudad: ' + ciudad);
       if (mensaje) lines.push('Mensaje: ' + mensaje);
 
+      // Respaldo: copia de la solicitud a la hoja de Angopi (si hay endpoint). Nunca frena WhatsApp.
+      var endpoint = form.getAttribute('data-endpoint');
+      var trampa = (data.get('sitio_web') || '').toString();
+      if (endpoint && !trampa) {
+        try {
+          var cuerpo = new URLSearchParams({
+            necesidad: necesidad, nombre: nombre, telefono: telefono, correo: correo,
+            ciudad: ciudad, mensaje: mensaje, autorizacion: 'si', pagina: location.href,
+          });
+          fetch(endpoint, { method: 'POST', mode: 'no-cors', body: cuerpo, keepalive: true }).catch(function () {});
+        } catch (err) { /* sigue a WhatsApp */ }
+      }
+
       var url = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(lines.join('\n'));
       if (status) status.textContent = 'Abriendo WhatsApp con tu mensaje…';
       window.open(url, '_blank', 'noopener');

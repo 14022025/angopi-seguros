@@ -24,6 +24,9 @@ const SITE = {
   // Google Analytics 4: ID de medición «G-XXXXXXXXXX». Vacío = no se carga nada.
   // Solo se activa en producción, para no mezclar la vista previa con los datos reales.
   gaId: 'G-SLN7QYLVXN',
+  // Respaldo de contactos (Google Apps Script de Angopi; ver docs/formulario-contacto.md).
+  // Vacío = el formulario solo abre WhatsApp, como antes. Solo se usa en producción.
+  formEndpoint: '',
   name: 'Angopi Agencia de Seguros',
   legalName: 'Agencia de Seguros Angopi Ltda.',
   nit: '900.297.260-8',
@@ -253,6 +256,7 @@ function render(html, ctx) {
         if (!LINKS[k]) throw new Error(`Enlace desconocido: ${k}`);
         return esc(LINKS[k]);
       })
+      .replace(/\{\{site:formEndpoint\}\}/g, PROD ? esc(SITE.formEndpoint) : '')
       .replace(/\{\{site:(\w+)\}\}/g, (_, k) => esc(SITE[k]))
       .replace(/\{\{root\}\}/g, ctx.root)
       .replace(/\{\{year\}\}/g, String(new Date().getFullYear()));
