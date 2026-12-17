@@ -12,6 +12,7 @@
    ========================================================================== */
 
 @font-face { font-family: "Plus Jakarta Sans"; src: url("../fonts/plus-jakarta-sans.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Plus Jakarta Sans"; src: url("../fonts/plus-jakarta-sans.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
 @font-face { font-family: "Plus Jakarta Sans"; src: url("../fonts/plus-jakarta-sans.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
 @font-face { font-family: "Roboto Mono"; src: url("../fonts/roboto-mono-bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
 /* Letra de espera con el mismo ancho y alto, para que el texto no se mueva al llegar la definitiva */
@@ -27,8 +28,8 @@
   --line-strong: #d6d6dc;
 
   --ink: #0a0a0c;
-  --ink-2: #3a3c42;
-  --muted: #6b6f78;
+  --ink-2: #2b2d33;
+  --muted: #474a52;
   --dim: #a3a6ad;
 
   /* Azul de marca (derivado del logo #418EF2) para marcos y tarjetas destacadas */
@@ -51,7 +52,7 @@
   --success: #1c8a52;
   --error: #c0261b;
 
-  --font: "Nuckle", "Plus Jakarta Sans", "Angopi espera", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font: "Plus Jakarta Sans", "Angopi espera", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: "Roboto Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
 
   --fs-xs: 0.8125rem;
@@ -601,7 +602,7 @@ body.nav-open .nav-shell .menu-toggle { background: var(--brand-800) !important;
 .year p { margin-top: 14px; font-size: 0.9375rem; color: var(--on-dark-muted); }
 .history__quote { margin-top: clamp(2.5rem, 2rem + 2vw, 3.5rem); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding-top: 28px; border-top: 1px solid var(--dark-line); }
 .history__quote blockquote { margin: 0; font-size: clamp(1.15rem, 1rem + 0.6vw, 1.5rem); font-weight: 500; letter-spacing: -0.025em; color: #fff; max-width: 42ch; }
-.history__quote cite { display: block; margin-top: 8px; font-style: normal; font-size: var(--fs-sm); color: var(--on-dark-muted); font-weight: 400; letter-spacing: 0; }
+.history__quote cite { display: block; margin-top: 8px; font-style: normal; font-size: var(--fs-sm); color: var(--on-dark-muted); font-weight: 500; letter-spacing: 0; }
 
 /* ---------- Equipo ---------- */
 .team { display: grid; gap: clamp(10px, 0.4rem + 0.8vw, 14px); grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); list-style: none; }
@@ -668,7 +669,7 @@ body.nav-open .nav-shell .menu-toggle { background: var(--brand-800) !important;
   transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
 }
 .textarea { min-height: 120px; resize: vertical; }
-.input::placeholder, .textarea::placeholder { color: #9a9ea6; }
+.input::placeholder, .textarea::placeholder { color: #6b6f78; }
 .input:focus, .textarea:focus { outline: none; border-color: var(--blue-600); box-shadow: 0 0 0 4px rgba(65, 142, 242, 0.15); }
 .input[aria-invalid="true"] { border-color: var(--error); }
 .field__error { font-size: var(--fs-xs); font-weight: 500; color: var(--error); }
@@ -1040,7 +1041,7 @@ h1, h2, h3 { text-wrap: balance; }
 @media (min-width: 1200px) { .hero-v__copy { max-width: 700px; } .br-d { display: inline; } }
 
 /* Títulos en Nuckle Bold */
-:root { --font-title: "Nuckle", "Plus Jakarta Sans", "Angopi espera", var(--font); }
+:root { --font-title: "Plus Jakarta Sans", "Angopi espera", var(--font); }
 h1, h2, h3, .door__title, .manifesto, .facts__num, .stat__num, .year__when, .hero-v__card strong, .footer-claim, .not-found__code, .acc summary {
   font-family: var(--font-title); font-weight: 700; letter-spacing: -0.01em; word-spacing: 0.06em;
 }
@@ -1135,7 +1136,7 @@ body { word-spacing: 0.04em; }
 .timeline__when { font-family: var(--font-title); font-size: 1.05rem; font-weight: 800; color: var(--ink); }
 .timeline p { margin-top: 4px; font-size: 0.9375rem; color: var(--muted); }
 .history-card__quote { margin: 22px 0 0; padding-top: 20px; border-top: 1px solid var(--line); font-family: var(--font-title); font-size: 1.1rem; font-weight: 800; line-height: 1.35; color: var(--ink); }
-.history-card__quote cite { display: block; margin-top: 6px; font-family: var(--font); font-size: var(--fs-sm); font-style: normal; font-weight: 400; color: var(--muted); }
+.history-card__quote cite { display: block; margin-top: 6px; font-family: var(--font); font-size: var(--fs-sm); font-style: normal; font-weight: 500; color: var(--muted); }
 
 /* ---------- Cierre: título siempre en dos líneas ---------- */
 .cta .cta__title { max-width: none; font-size: clamp(1.45rem, 0.75rem + 3.3vw, 3rem); line-height: 1.1; }
@@ -1334,7 +1335,7 @@ html:not(.has-tabs) .services__stage .arrow { display: none; }
 .svc__more { margin-top: -12px; }
 .svc__inner { min-height: 0; overflow: hidden; }
 .svc__inner > * { margin-inline: 40px 18px; }
-.svc__title { padding-top: 0; font-family: var(--font); font-weight: 400; font-size: 0.9375rem; line-height: 1.5; color: var(--muted); }
+.svc__title { padding-top: 0; font-family: var(--font); font-weight: 500; font-size: 0.9375rem; line-height: 1.5; color: var(--muted); }
 .svc__cta.btn { margin-top: 14px; margin-bottom: 18px; }
 @media (hover: hover) { .svc:hover { transform: none; box-shadow: none; } }
 .services__stage .arrow { top: 120px; }
@@ -1892,3 +1893,16 @@ html:not(.js) .quoter__wait { display: none; }
 
 /* Botones de los seguros en celulares angostos: sin flecha, para que el nombre entre con aire */
 @media (max-width: 389px) { .svc__cta .icon { display: none; } }
+
+/* Lectura: textos corridos un punto más gruesos y en un gris más oscuro.
+   Nuckle no va en la lista de letras hasta tener sus archivos web: si alguien la tiene
+   instalada en su computador, la página tomaba esa y se veía muy delgada. */
+body { font-weight: 500; }
+.cta p:not(.eyebrow) { font-size: var(--fs-lg); }
+.cta__channels a, .cta__channels span { font-size: 0.9375rem; font-weight: 700; border-color: rgba(255, 255, 255, 0.55); }
+@media (max-width: 559px) {
+  .cta p:not(.eyebrow) { font-size: var(--fs-md); }
+  .cta__channels { gap: 8px 6px; }
+  .cta__channels a, .cta__channels span { padding: 0 11px; font-size: 0.875rem; }
+}
+@media (max-width: 374px) { .cta__channels a, .cta__channels span { padding: 0 8px; font-size: 0.8125rem; } }
