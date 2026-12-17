@@ -2,7 +2,7 @@
 
 Home de **Agencia de Seguros Angopi Ltda.** (Barranquilla, desde 1955), por Kaiva Studio.
 
-**Vista en línea:** https://theo272004.github.io/angopi-seguros/
+**Vista en línea:** https://14022025.github.io/angopi-seguros/
 
 ## Qué tiene
 

@@ -13,7 +13,7 @@ const SRC = join(ROOT, 'src');
 // ---------------------------------------------------------------------------
 const SITE = {
   // Cambiar a 'https://www.angopi.co/' cuando el sitio se publique en el dominio propio.
-  url: 'https://theo272004.github.io/angopi-seguros/',
+  url: 'https://14022025.github.io/angopi-seguros/',
   name: 'Angopi Agencia de Seguros',
   legalName: 'Agencia de Seguros Angopi Ltda.',
   nit: '900.297.260-8',
