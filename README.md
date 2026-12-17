@@ -9,7 +9,7 @@ Home de **Agencia de Seguros Angopi Ltda.** (Barranquilla, desde 1955), por Kaiv
 Cinco páginas con el mismo menú:
 
 - **Home:** portada, aliados, carrusel de seguros, Somos Angopi, ¿Por qué elegir Angopi?, Nuestra historia, Equipo, Recursos y Contacto. Cada tarjeta del carrusel lleva a la sección de ese seguro en su landing.
-- **Personas (`/personas/`):** auto, moto, SOAT, vida, salud, hogar, viaje, mascotas, bicicletas y otros seguros.
+- **Personas (`/personas/`):** carro, moto, SOAT, vida, salud, hogar, viaje, estudiantil, mascotas, bicicletas y otros seguros.
 - **Empresas (`/empresas/`):** responsabilidad civil, cumplimiento, daños y lucro, transporte, montaje y construcción, beneficios a empleados y profesionales independientes.
 - **Arrendamiento (`/arrendamiento/`):** abre con el cotizador de SURA (Arriendy) y el código de asesor de Angopi.
 - **Contacto (`/contacto/`):** canales, formulario que abre WhatsApp, mapa y correos de cada asesor.
