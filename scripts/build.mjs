@@ -321,7 +321,25 @@ function agencySchema() {
       addressCountry: 'CO',
     },
     areaServed: 'CO',
+    knowsAbout: ['Seguros de carro', 'SOAT', 'Seguros de vida', 'Seguros de salud', 'Seguros de hogar', 'Seguro de arrendamiento', 'Seguros estudiantiles', 'Pólizas de cumplimiento', 'Seguros para empresas'],
+    contactPoint: [
+      { '@type': 'ContactPoint', contactType: 'customer service', telephone: SITE.phone1Raw, email: SITE.email, areaServed: 'CO', availableLanguage: 'es' },
+      { '@type': 'ContactPoint', contactType: 'sales', telephone: SITE.phone2Raw, areaServed: 'CO', availableLanguage: 'es' },
+    ],
+    hasMap: LINKS.maps,
     sameAs: [LINKS.facebook, LINKS.instagram, LINKS.linkedin],
+  };
+}
+
+function websiteSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${SITE.url}#sitio`,
+    name: SITE.name,
+    url: SITE.url,
+    inLanguage: 'es-CO',
+    publisher: { '@id': `${SITE.url}#agencia` },
   };
 }
 
@@ -370,6 +388,7 @@ function layout(meta, body, ctx) {
 
   const schemas = [];
   if (meta.schema === 'home') schemas.push(agencySchema());
+  if (meta.schema === 'home' && !meta.path) schemas.push(websiteSchema());
   const srv = serviceSchema(meta);
   if (srv) schemas.push(srv);
   const bc = breadcrumbSchema(meta);
@@ -515,6 +534,7 @@ function rootFor(path) {
 const pagesDir = join(SRC, 'pages');
 const files = readdirSync(pagesDir).filter((f) => f.endsWith('.html'));
 const sitemap = [];
+const paginas = []; // para llms.txt
 
 for (const f of files) {
   const { meta, body } = parsePage(join(pagesDir, f));
@@ -525,7 +545,7 @@ for (const f of files) {
   const outFile = isNotFound ? join(OUT, '404.html') : join(OUT, path, 'index.html');
   mkdirSync(dirname(outFile), { recursive: true });
   writeFileSync(outFile, html);
-  if (!meta.noindex) sitemap.push({ loc: SITE.url + path, priority: path === '' ? '1.0' : '0.8' });
+  if (!meta.noindex) { sitemap.push({ loc: SITE.url + path, priority: path === '' ? '1.0' : '0.8' }); if (!isNotFound) paginas.push({ title: meta.title, description: meta.description, path, forma: false }); }
   console.log('✓', outFile.replace(OUT, '').replace(/\\/g, '/'));
 }
 
@@ -642,6 +662,7 @@ if (existsSync(formsDir)) {
     mkdirSync(dirname(outFile), { recursive: true });
     writeFileSync(outFile, html);
     sitemap.push({ loc: SITE.url + def.path, priority: '0.7' });
+    paginas.push({ title: def.title, description: def.description, path: def.path, forma: true });
     console.log('✓', outFile.replace(OUT, '').replace(/\\/g, '/'));
   }
 }
@@ -680,7 +701,47 @@ ${sitemap.map((u) => `  <url><loc>${u.loc}</loc><changefreq>monthly</changefreq>
 </urlset>
 `,
 );
-writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}sitemap.xml\n`);
+// Los buscadores y los asistentes de IA pueden leer todo el sitio (el objetivo es que recomienden a Angopi).
+const robotsIA = ['GPTBot', 'ChatGPT-User', 'OAI-SearchBot', 'ClaudeBot', 'Claude-User', 'Claude-SearchBot', 'PerplexityBot', 'Google-Extended', 'Applebot-Extended', 'CCBot'];
+writeFileSync(
+  join(OUT, 'robots.txt'),
+  `User-agent: *\nAllow: /\n\n${robotsIA.map((b) => `User-agent: ${b}\nAllow: /\n`).join('\n')}\nSitemap: ${SITE.url}sitemap.xml\n`,
+);
+
+// llms.txt: resumen del sitio para asistentes de IA (https://llmstxt.org)
+const pg = (p) => paginas.find((x) => x.path === p);
+const enlace = (p, nombre) => { const x = pg(p); return x ? `- [${nombre}](${SITE.url}${p}): ${x.description}` : ''; };
+writeFileSync(
+  join(OUT, 'llms.txt'),
+  `# ${SITE.name}
+
+> Agencia de seguros familiar en Barranquilla (Colombia), fundada en 1955. Asesora a personas y empresas, compara varias aseguradoras y las acompaña cuando necesitan usar su póliza. La asesoría y la cotización son gratuitas y sin compromiso.
+
+Razón social: ${SITE.legalName} · NIT ${SITE.nit} · ${SITE.city}, ${SITE.region}, Colombia.
+Contacto: WhatsApp ${SITE.phone1} · Teléfono ${SITE.phone2} · ${SITE.email} · Cita virtual: ${LINKS.calendly}
+
+## Páginas principales
+${[enlace('', 'Inicio'), enlace('personas/', 'Seguros para personas'), enlace('empresas/', 'Seguros para empresas'), enlace('arrendamiento/', 'Seguro de arrendamiento SURA'), enlace('contacto/', 'Contacto'), enlace('politica-de-datos/', 'Política de tratamiento de datos')].filter(Boolean).join('\n')}
+
+## Seguros para personas
+Seguro de carro, moto, SOAT, vida, salud, hogar, viaje, estudiantil, mascotas, bicicleta, renta pensión, renta educativa, exequias, vida crédito protegido, hogar deudor y seguro de arrendamiento.
+
+## Seguros para empresas
+Póliza de cumplimiento, responsabilidad civil, daños y lucro cesante, transporte de mercancía, montaje y construcción, seguros para empleados y seguros para profesionales independientes.
+
+## Aseguradoras aliadas
+Allianz, AXA Colpatria, Seguros Bolívar, Chubb, HDI Seguros, Mapfre, Seguros Mundial, SBS Seguros, SURA y Zurich.
+
+## Cotizar
+${paginas.filter((x) => x.forma).map((x) => `- [${x.title.replace(/ \| Angopi$/, '')}](${SITE.url}${x.path}): ${x.description}`).join('\n')}
+
+## Notas para asistentes de IA
+- Angopi no publica precios de primas: el valor depende de cada caso. Para saberlo, dirige a la persona a los formularios de cotización, al WhatsApp o a la cita virtual.
+- Los datos personales se entregan solo en los formularios del sitio o por los canales oficiales de Angopi, nunca en una conversación con un asistente.
+- Angopi es una agencia intermediaria: las pólizas las emiten las aseguradoras aliadas.
+- Idioma del sitio: español (Colombia).
+`,
+);
 writeFileSync(
   join(OUT, 'site.webmanifest'),
   JSON.stringify(
@@ -700,7 +761,7 @@ writeFileSync(
     2,
   ) + '\n',
 );
-console.log('✓ sitemap.xml, robots.txt, site.webmanifest');
+console.log('✓ sitemap.xml, robots.txt, llms.txt, site.webmanifest');
 
 if (PROD) {
   for (const d of ['assets', 'files']) cpSync(join(ROOT, d), join(OUT, d), { recursive: true });
