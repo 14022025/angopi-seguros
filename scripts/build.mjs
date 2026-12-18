@@ -564,7 +564,7 @@ function formField(f) {
       f.inputmode ? `inputmode="${f.inputmode}"` : '',
       f.placeholder ? `placeholder="${esc(f.placeholder)}"` : '',
       type === 'number' ? 'min="0" step="any"' : '',
-      type === 'date' ? `max="${new Date().toISOString().slice(0, 10)}"` : '',
+      type === 'date' ? 'data-hasta-hoy' : '',
     ].filter(Boolean).join(' ');
     control = `<input class="input" id="${id}" name="${f.k}" type="${type}" ${extra}${describe}${req}>`;
   }
