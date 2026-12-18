@@ -18,7 +18,7 @@ const OUT = PROD ? join(ROOT, 'dist') : ROOT;
 // ---------------------------------------------------------------------------
 const SITE = {
   // Vista previa (GitHub Pages) por defecto; con --prod, el dominio propio.
-  url: PROD ? 'https://www.angopi.co/' : 'https://14022025.github.io/angopi-seguros/',
+  url: PROD ? 'https://www.angopi.co/' : 'https://theo272004.github.io/angopi-seguros/',
   // Google Search Console (meta de verificación; el registro DNS TXT va en el cPanel).
   gscToken: 'VScJFq8UTmMBH7XT67ohf1GYnYKnMDzL9QqiSV4Wf9E',
   // Google Analytics 4: ID de medición «G-XXXXXXXXXX». Vacío = no se carga nada.
