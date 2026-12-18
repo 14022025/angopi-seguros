@@ -2,7 +2,7 @@
 
 ## Falta hacer
 **Kaiva (nosotros)**
-- [ ] Crear la hoja de Google en la cuenta de Angopi, pegar `docs/contactos-apps-script.gs`, ejecutar `preparar`, publicar como app web y poner la URL en `SITE.formEndpoint`.
+- [x] Hoja «Solicitudes sitio web Angopi» creada, script publicado como app web y URL en `SITE.formEndpoint` (18 dic). Se prueba desde el sitio de angopi.co; la vista previa github.io no envía, a propósito.
 - [ ] Unir el PR a `main`; luego activar la publicación (secretos `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`; variable `FTP_DIR=/`; variable `DEPLOY_ACTIVO=true`).
 - [ ] Confirmar licencia de las fotos de Moto, Viaje y Estudiantil (Magnific); foto propia del SOAT; las 8 del carrusel.
 - [ ] Añadir enlace de X al pie (falta la URL).
