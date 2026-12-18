@@ -36,3 +36,8 @@
 - Página `pagos.html` con portales de pago de 8 aseguradoras; casi todos los enlaces ya no sirven (404). Decidir si hay sección de pagos y pedir los enlaces actuales.
 - Segundo WhatsApp `573022268682` (Pagos, Formatos, Nosotros) vs `573013631792`: ¿cuál es el oficial?
 - Enlace a una carpeta de Drive en el pie viejo y Linktree `linktr.ee/AgenciaSegurosAngopi`: ¿se conservan?
+
+## SOAT (portal de Agente Motor)
+- El botón «Comprar mi SOAT» abre `angopi.co.agentemotor.com`, plataforma de un tercero con login propio; no se puede editar ni integrar. Por ahora se deja así.
+- Más adelante: preguntar a Agente Motor si permite logo y colores de Angopi o un subdominio propio (p. ej. `soat.angopi.co`, que crearía Ronald en el cPanel). Si no, evaluar que un asesor gestione el SOAT con formulario propio.
+- [x] Fotos: Sarah puso los créditos (licencia gratuita con atribución). Falta confirmar que ninguna sea «Premium» en Magnific.
