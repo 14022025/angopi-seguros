@@ -28,7 +28,7 @@ const SITE = {
   gaId: 'G-SLN7QYLVXN',
   // Respaldo de contactos (Google Apps Script de Angopi; ver docs/formulario-contacto.md).
   // Vacío = el formulario solo abre WhatsApp, como antes. Solo se usa en producción.
-  formEndpoint: '',
+  formEndpoint: 'https://script.google.com/macros/s/AKfycbxIHPWJ8hzBN-cT3CxNxFzhoT1noEmyy0rn6Z3H0RZuyP2pJz7tvU1fhlS1--sYdSDHKg/exec',
   name: 'Angopi Agencia de Seguros',
   legalName: 'Agencia de Seguros Angopi Ltda.',
   nit: '900.297.260-8',
