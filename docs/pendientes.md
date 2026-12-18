@@ -20,6 +20,9 @@
 - [ ] Mover o borrar `19052025.zip` (152 MB, público) y decidir sobre `old/` (WordPress 2021, PHP 7.0).
 - [ ] Aclarar quién cambió `.htaccess` el 11 dic; DNS inverso; subir PHP con pruebas.
 
+## Formularios en la página
+Cinco propios (Vida, Salud, Hogar, Estudiantil, Autos) y uno general `cotizar/otros/` (moto, viaje, mascotas, bicicleta, rentas, exequias, vida crédito, hogar deudor y los seguros de empresa; elige el seguro con `?seguro=`). Todos guardan en la hoja (pestañas: Contactos, Vida, Salud, Hogar, Estudiantil, Autos, Otros seguros). Siguen por WhatsApp a propósito: los botones de «No sé qué necesito», los de asesoría al final de cada página y el de arrendamiento (cotizador SURA).
+
 ## Preguntas para Angopi
 1. ¿Pueden validar la política de datos (David / Andrés) y dar la dirección para reclamos?
 2. ¿Quién puede ver la hoja de solicitudes y cuánto tiempo guardan los datos?

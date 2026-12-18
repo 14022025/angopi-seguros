@@ -1,0 +1,96 @@
+{
+  "id": "otros",
+  "path": "cotizar/otros/",
+  "nav": "personas",
+  "crumbs": [
+    [
+      "Personas",
+      "personas/"
+    ]
+  ],
+  "crumb": "Pedir cotización",
+  "title": "Pedir una cotización | Angopi",
+  "ogTitle": "Pide tu cotización | Angopi",
+  "description": "Cuéntanos qué seguro necesitas y un asesor de Angopi te escribe con las opciones. Es gratis y sin compromiso.",
+  "producto": "Otros seguros",
+  "h1Dim": "Pide tu",
+  "h1": "cotización.",
+  "lead": "Dinos qué seguro necesitas y un asesor de Angopi te escribe con las opciones de varias aseguradoras. Es gratis y sin compromiso.",
+  "intro": "Son pocos datos. Si prefieres, también puedes escribirnos por WhatsApp desde la página de contacto.",
+  "steps": [
+    {
+      "title": "Tus datos",
+      "intro": "Lo necesario para contactarte.",
+      "fields": [
+        {
+          "k": "nombre",
+          "label": "Nombre completo",
+          "type": "text",
+          "required": true,
+          "autocomplete": "name"
+        },
+        {
+          "k": "celular",
+          "label": "Celular o WhatsApp",
+          "type": "tel",
+          "required": true,
+          "autocomplete": "tel",
+          "placeholder": "+57"
+        },
+        {
+          "k": "correo",
+          "label": "Correo electrónico",
+          "type": "email",
+          "required": true,
+          "autocomplete": "email"
+        },
+        {
+          "k": "ciudad",
+          "label": "Ciudad",
+          "type": "text",
+          "autocomplete": "address-level2"
+        }
+      ]
+    },
+    {
+      "title": "Tu solicitud",
+      "intro": "Cuéntanos qué quieres proteger.",
+      "fields": [
+        {
+          "k": "seguro",
+          "label": "¿Qué seguro te interesa?",
+          "type": "select",
+          "required": true,
+          "options": [
+            "Moto",
+            "Viaje",
+            "Mascotas",
+            "Bicicleta",
+            "Renta pensión",
+            "Renta educativa",
+            "Exequias",
+            "Vida crédito protegido",
+            "Hogar deudor",
+            "Arrendamiento",
+            "Responsabilidad civil",
+            "Cumplimiento",
+            "Daños y lucro cesante",
+            "Transporte de mercancía",
+            "Montaje y construcción",
+            "Seguros para empleados",
+            "Profesional independiente",
+            "Seguro para mi empresa",
+            "Otro"
+          ]
+        },
+        {
+          "k": "mensaje",
+          "label": "¿Algo más que quieras contarnos?",
+          "type": "textarea",
+          "rows": 3,
+          "hint": "Por ejemplo: para quién es o desde cuándo lo necesitas. No incluyas datos de salud ni contraseñas."
+        }
+      ]
+    }
+  ]
+}
