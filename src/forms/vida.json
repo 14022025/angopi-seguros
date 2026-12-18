@@ -1,0 +1,112 @@
+{
+  "id": "vida",
+  "path": "cotizar/vida/",
+  "nav": "personas",
+  "crumbs": [
+    [
+      "Personas",
+      "personas/#vida"
+    ]
+  ],
+  "crumb": "Cotizar seguro de vida",
+  "title": "Cotizar seguro de vida | Angopi",
+  "ogTitle": "Cotiza tu seguro de vida | Angopi",
+  "description": "Cuéntanos lo básico y un asesor de Angopi cotiza tu seguro de vida con varias aseguradoras. Es gratis y sin compromiso.",
+  "producto": "Seguro de vida",
+  "h1Dim": "Cotiza tu",
+  "h1": "seguro de vida.",
+  "lead": "Con lo que nos cuentes, un asesor compara tu seguro de vida en varias aseguradoras y te escribe con las opciones. Es gratis y sin compromiso.",
+  "intro": "Son pocos datos. Lo que no quieras responder aquí, puedes decírselo después a tu asesor por llamada.",
+  "steps": [
+    {
+      "title": "Tus datos",
+      "intro": "Lo necesario para contactarte y personalizar tu cotización.",
+      "fields": [
+        {
+          "k": "nombre",
+          "label": "Nombre completo",
+          "type": "text",
+          "required": true,
+          "autocomplete": "name"
+        },
+        {
+          "k": "celular",
+          "label": "Celular o WhatsApp",
+          "type": "tel",
+          "required": true,
+          "autocomplete": "tel",
+          "placeholder": "+57"
+        },
+        {
+          "k": "correo",
+          "label": "Correo electrónico",
+          "type": "email",
+          "required": true,
+          "autocomplete": "email"
+        },
+        {
+          "k": "tipo_id",
+          "label": "Tipo de identificación",
+          "type": "select",
+          "options": [
+            "Cédula de ciudadanía",
+            "Cédula de extranjería",
+            "Pasaporte",
+            "NIT",
+            "Otro"
+          ]
+        },
+        {
+          "k": "documento",
+          "label": "Número de identificación",
+          "type": "text",
+          "inputmode": "text",
+          "hint": "Si prefieres, te lo pedimos por llamada."
+        },
+        {
+          "k": "nacimiento",
+          "label": "Fecha de nacimiento",
+          "type": "date",
+          "autocomplete": "bday"
+        },
+        {
+          "k": "direccion",
+          "label": "Dirección de residencia",
+          "type": "text",
+          "autocomplete": "street-address"
+        },
+        {
+          "k": "ciudad",
+          "label": "Ciudad",
+          "type": "text",
+          "autocomplete": "address-level2"
+        }
+      ]
+    },
+    {
+      "title": "Tu situación",
+      "intro": "Información básica para ubicar mejor tu realidad.",
+      "fields": [
+        {
+          "k": "ocupacion",
+          "label": "Ocupación",
+          "type": "text"
+        },
+        {
+          "k": "ingresos",
+          "label": "Ingresos aproximados mensuales",
+          "type": "text",
+          "inputmode": "numeric",
+          "placeholder": "$"
+        },
+        {
+          "k": "eps",
+          "label": "EPS",
+          "type": "text",
+          "sensitive": true
+        }
+      ]
+    }
+  ],
+  "sensitiveNote": "Entiendo que la EPS y mi plan de salud son datos sensibles, que responderlos es opcional y que los usarán solo para cotizar mi seguro."
+}

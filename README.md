@@ -35,8 +35,17 @@ node scripts/build.mjs
 
 Las direcciones del sitio anterior (`spersonas.html`, `about.html`, `/personas/`, etc.) redirigen a la sección correspondiente de la página de inicio.
 
-## Pendiente antes de publicar en el dominio propio
+## Publicar en www.angopi.co (cPanel)
 
+```bash
+node scripts/build.mjs --prod     # genera dist/ con el dominio propio, files/ y .htaccess
+```
+
+`deploy/angopi-publicar.zip` es ese `dist/` ya comprimido: se sube a `public_html` y se extrae.
+Sin `--prod` el sitio se genera para la vista previa de GitHub Pages, como siempre.
+
+- **Google Search Console:** la etiqueta `google-site-verification` ya va en todas las páginas (`SITE.gscToken`). Si la propiedad es de *dominio*, además se necesita el registro TXT `google-site-verification=…` en la zona DNS (cPanel → Editor de zona).
+- **Google Analytics 4:** pegar el ID `G-XXXXXXXXXX` en `SITE.gaId`; solo se carga en `--prod`.
+- **PDF de tarifas y formatos:** viven en `files/` (los enlaces apuntan a `/files/…`). No borrarlos al reemplazar `public_html`.
 - **Fotos del carrusel:** 8 se ven hoy desde la vista previa de Magnific (antes Freepik) y aparecen marcadas con `m:` en `scripts/build.mjs`. Hay que descargarlas con la cuenta y reemplazarlas por archivos en `assets/img/fotos`.
-- **Dominio:** para publicar en el dominio propio, cambia `SITE.url` en `scripts/build.mjs` y vuelve a generar.
 - **Política de tratamiento de datos:** falta el texto final, validado con Angopi.

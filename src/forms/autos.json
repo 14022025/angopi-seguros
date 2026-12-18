@@ -1,0 +1,104 @@
+{
+  "id": "autos",
+  "path": "cotizar/autos/",
+  "nav": "personas",
+  "crumbs": [
+    [
+      "Personas",
+      "personas/#auto"
+    ]
+  ],
+  "crumb": "Cotizar seguro de autos",
+  "title": "Cotizar seguro de autos | Angopi",
+  "ogTitle": "Cotiza tu seguro de autos | Angopi",
+  "description": "Cotiza tu seguro de autos con un asesor de Angopi: comparan varias aseguradoras. Es gratis y sin compromiso.",
+  "producto": "Seguro de autos",
+  "h1Dim": "Cotiza tu",
+  "h1": "seguro de autos.",
+  "lead": "Cuéntanos de tu carro y un asesor compara tu seguro de autos en varias aseguradoras y te escribe con las opciones. Es gratis y sin compromiso.",
+  "intro": "Son los datos mínimos para cotizar. ¿Prefieres hacerlo tú mismo? También puedes cotizar en línea con SURA desde la página de Personas.",
+  "steps": [
+    {
+      "title": "Tus datos",
+      "intro": "Lo necesario para contactarte y personalizar tu cotización.",
+      "fields": [
+        {
+          "k": "nombre",
+          "label": "Nombre completo",
+          "type": "text",
+          "required": true,
+          "autocomplete": "name"
+        },
+        {
+          "k": "celular",
+          "label": "Celular o WhatsApp",
+          "type": "tel",
+          "required": true,
+          "autocomplete": "tel",
+          "placeholder": "+57"
+        },
+        {
+          "k": "correo",
+          "label": "Correo electrónico",
+          "type": "email",
+          "required": true,
+          "autocomplete": "email"
+        },
+        {
+          "k": "nacimiento",
+          "label": "Fecha de nacimiento",
+          "type": "date",
+          "autocomplete": "bday"
+        }
+      ]
+    },
+    {
+      "title": "Tu vehículo",
+      "intro": "Los datos del carro que quieres asegurar.",
+      "fields": [
+        {
+          "k": "placa",
+          "label": "Placa",
+          "type": "text",
+          "required": true,
+          "placeholder": "Ejemplo: ABC123"
+        },
+        {
+          "k": "marca",
+          "label": "Marca",
+          "type": "text",
+          "required": true,
+          "placeholder": "Ejemplo: Mazda"
+        },
+        {
+          "k": "modelo",
+          "label": "Modelo (año)",
+          "type": "number",
+          "inputmode": "numeric",
+          "placeholder": "Ejemplo: 2022"
+        },
+        {
+          "k": "ciudad_circulacion",
+          "label": "Ciudad de circulación",
+          "type": "text"
+        },
+        {
+          "k": "blindaje",
+          "label": "¿Tiene blindaje?",
+          "type": "radio",
+          "options": [
+            "Sí",
+            "No"
+          ]
+        },
+        {
+          "k": "accesorios",
+          "label": "Accesorios",
+          "type": "textarea",
+          "rows": 3,
+          "hint": "Equipos o accesorios adicionales: sonido, rines, pantalla, etc. Si no tiene, déjalo en blanco."
+        }
+      ]
+    }
+  ]
+}

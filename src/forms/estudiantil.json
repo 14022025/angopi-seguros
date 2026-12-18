@@ -1,0 +1,151 @@
+{
+  "id": "estudiantil",
+  "path": "cotizar/estudiantil/",
+  "nav": "personas",
+  "crumbs": [
+    [
+      "Personas",
+      "personas/#estudiantil"
+    ]
+  ],
+  "crumb": "Cotizar seguro estudiantil",
+  "title": "Cotizar seguro estudiantil | Angopi",
+  "ogTitle": "Cotiza tu seguro estudiantil | Angopi",
+  "description": "Cotiza el seguro estudiantil con un asesor de Angopi: ellos comparan varias aseguradoras. Es gratis y sin compromiso.",
+  "producto": "Seguro estudiantil",
+  "h1Dim": "Cotiza tu",
+  "h1": "seguro estudiantil.",
+  "lead": "Cuéntanos del tomador y del estudiante, y un asesor compara el seguro estudiantil en varias aseguradoras. Es gratis y sin compromiso.",
+  "intro": "Para cotizar necesitamos datos de quien toma el seguro (padre, madre, abuelo u otro) y del niño, niña o joven que se asegura.",
+  "steps": [
+    {
+      "title": "Datos del tomador",
+      "intro": "La persona que toma el seguro: padre, madre, abuelo u otro.",
+      "fields": [
+        {
+          "k": "nombre",
+          "label": "Nombre completo",
+          "type": "text",
+          "required": true,
+          "autocomplete": "name"
+        },
+        {
+          "k": "celular",
+          "label": "Celular o WhatsApp",
+          "type": "tel",
+          "required": true,
+          "autocomplete": "tel",
+          "placeholder": "+57"
+        },
+        {
+          "k": "correo",
+          "label": "Correo electrónico",
+          "type": "email",
+          "required": true,
+          "autocomplete": "email"
+        },
+        {
+          "k": "tipo_id",
+          "label": "Tipo de identificación",
+          "type": "select",
+          "options": [
+            "Cédula de ciudadanía",
+            "Cédula de extranjería",
+            "Pasaporte",
+            "NIT",
+            "Otro"
+          ]
+        },
+        {
+          "k": "documento",
+          "label": "Número de identificación",
+          "type": "text",
+          "inputmode": "text",
+          "hint": "Si prefieres, te lo pedimos por llamada."
+        },
+        {
+          "k": "nacimiento",
+          "label": "Fecha de nacimiento",
+          "type": "date",
+          "autocomplete": "bday"
+        },
+        {
+          "k": "parentesco",
+          "label": "Parentesco con el estudiante",
+          "type": "radio",
+          "options": [
+            "Padre",
+            "Madre",
+            "Abuelo(a)",
+            "Otro"
+          ]
+        },
+        {
+          "k": "profesion",
+          "label": "Profesión y ocupación",
+          "type": "text"
+        },
+        {
+          "k": "ingresos",
+          "label": "Ingresos aproximados mensuales",
+          "type": "text",
+          "inputmode": "numeric",
+          "placeholder": "$"
+        },
+        {
+          "k": "direccion",
+          "label": "Dirección de residencia",
+          "type": "text",
+          "autocomplete": "street-address"
+        },
+        {
+          "k": "ciudad",
+          "label": "Ciudad",
+          "type": "text",
+          "autocomplete": "address-level2"
+        }
+      ]
+    },
+    {
+      "title": "Datos del estudiante",
+      "intro": "El niño, niña o joven que se asegura.",
+      "fields": [
+        {
+          "k": "est_nombre",
+          "label": "Nombre del estudiante",
+          "type": "text"
+        },
+        {
+          "k": "est_tipo_id",
+          "label": "Tipo de identificación",
+          "type": "select",
+          "options": [
+            "Registro civil",
+            "Tarjeta de identidad",
+            "Cédula de ciudadanía",
+            "Otro"
+          ]
+        },
+        {
+          "k": "est_documento",
+          "label": "Número de identificación del estudiante",
+          "type": "text",
+          "inputmode": "text"
+        },
+        {
+          "k": "est_nacimiento",
+          "label": "Fecha de nacimiento del estudiante",
+          "type": "date"
+        },
+        {
+          "k": "est_otros",
+          "label": "Otros estudiantes (opcional)",
+          "type": "textarea",
+          "rows": 3,
+          "hint": "Si son varios, escribe nombre, identificación y fecha de nacimiento de cada uno."
+        }
+      ]
+    }
+  ],
+  "sensitiveNote": "Declaro que soy el padre, la madre o el representante legal del menor, o que cuento con su autorización, y autorizo el tratamiento de sus datos para cotizar este seguro, teniendo en cuenta el interés superior del menor."
+}
