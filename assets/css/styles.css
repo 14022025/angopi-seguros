@@ -1875,6 +1875,25 @@ html:not(.js) .quoter__wait { display: none; }
 .js [data-juntas].is-lista img { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .js [data-juntas] img { transition: none; } }
 
+/* Cotizadores propios por pasos */
+.cot-card { padding: clamp(20px, 1rem + 1.6vw, 40px); max-width: 760px; margin-inline: auto; }
+.cot-intro { color: var(--muted); margin-bottom: 20px; }
+.cot-progress { height: 6px; border-radius: 999px; background: var(--panel); overflow: hidden; }
+.cot-progress__bar { display: block; height: 100%; width: 0; background: var(--blue-600, #418ef2); border-radius: 999px; transition: width 0.3s ease; }
+.cot-count { margin: 10px 0 18px; font-size: var(--fs-xs); font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.cot-step h2 { font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.7rem); margin-bottom: 6px; }
+.cot-step h2:focus { outline: none; }
+.cot-step__intro { color: var(--muted); margin-bottom: 20px; }
+.cot-fields { display: grid; gap: 20px; }
+.cot-nav { display: flex; flex-wrap: wrap; gap: 12px; justify-content: flex-end; margin-top: 8px; }
+.cot-nav .btn[hidden], .cot-step[hidden], .cot-done[hidden] { display: none; }
+.cot-done { text-align: center; padding: 24px 0; }
+.cot-done:focus { outline: none; }
+.cot-done h2 { margin-bottom: 10px; }
+.cot-done .btn-row { justify-content: center; margin-top: 20px; }
+.req { color: var(--error); }
+.cotizador[hidden] { display: none; }
+
 /* Cierre azul: aire entre «Estamos para ayudarte» y el título */
 .cta .eyebrow + .cta__title { margin-top: 16px; }
 

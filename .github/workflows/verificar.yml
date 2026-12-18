@@ -1,0 +1,24 @@
+name: Verificar sitio
+
+# En cada cambio: genera el sitio, comprueba enlaces y formularios, y confirma que lo generado
+# (vista previa en la raíz) quedó guardado en el repositorio.
+on:
+  push:
+  pull_request:
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Generar vista previa y comprobar que está al día
+        run: |
+          node scripts/build.mjs
+          git diff --exit-code || (echo "::error::Falta ejecutar node scripts/build.mjs y guardar los archivos generados" && exit 1)
+      - name: Generar producción y verificar
+        run: |
+          node scripts/build.mjs --prod
+          node scripts/verificar.mjs

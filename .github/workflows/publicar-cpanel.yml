@@ -1,0 +1,45 @@
+name: Publicar en angopi.co (cPanel)
+
+# Cuando algo entra a main: genera la versión de producción y la sube por FTPS al cPanel.
+# Queda APAGADO hasta que se active: Settings → Secrets and variables → Actions → Variables → DEPLOY_ACTIVO = true
+# Secretos necesarios (Settings → Secrets → Actions): FTP_SERVER, FTP_USERNAME, FTP_PASSWORD
+# Variable opcional: FTP_DIR (por defecto /public_html/; con la cuenta deploy@angopi.co, que ya arranca en public_html, poner /). Ver docs/publicar.md
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      ensayo:
+        description: 'Ensayo: lista lo que subiría, sin subir nada'
+        type: boolean
+        default: true
+
+concurrency:
+  group: publicar-cpanel
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    if: ${{ vars.DEPLOY_ACTIVO == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Generar producción y verificar
+        run: |
+          node scripts/build.mjs --prod
+          node scripts/verificar.mjs
+      - name: Subir a cPanel
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./dist/
+          server-dir: ${{ vars.FTP_DIR || '/public_html/' }}
+          # Solo sube lo que cambió y nunca borra lo que no subió él (correo, cgi-bin, la landing de WordPress).
+          dangerous-clean-slate: false
+          dry-run: ${{ github.event_name == 'workflow_dispatch' && inputs.ensayo }}

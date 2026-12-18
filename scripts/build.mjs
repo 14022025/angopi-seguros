@@ -1,6 +1,6 @@
 // Generador estático de ANGOPI. Sin dependencias: `node scripts/build.mjs`.
 // Lee src/pages/*.html (con front matter) y escribe el sitio listo en la raíz del repo.
-import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, cpSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
@@ -8,12 +8,27 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'src');
 
+// Modo producción: `node scripts/build.mjs --prod` genera el sitio para www.angopi.co
+// en la carpeta dist/ (lista para subir al cPanel) y NO toca la vista previa de GitHub Pages.
+const PROD = process.argv.includes('--prod');
+const OUT = PROD ? join(ROOT, 'dist') : ROOT;
+// En producción se parte de una carpeta limpia: nada de archivos viejos que ya no existen
+if (PROD) rmSync(OUT, { recursive: true, force: true });
+
 // ---------------------------------------------------------------------------
 // Configuración del sitio
 // ---------------------------------------------------------------------------
 const SITE = {
-  // Cambiar a 'https://www.angopi.co/' cuando el sitio se publique en el dominio propio.
-  url: 'https://theo272004.github.io/angopi-seguros/',
+  // Vista previa (GitHub Pages) por defecto; con --prod, el dominio propio.
+  url: PROD ? 'https://www.angopi.co/' : 'https://theo272004.github.io/angopi-seguros/',
+  // Google Search Console (meta de verificación; el registro DNS TXT va en el cPanel).
+  gscToken: 'VScJFq8UTmMBH7XT67ohf1GYnYKnMDzL9QqiSV4Wf9E',
+  // Google Analytics 4: ID de medición «G-XXXXXXXXXX». Vacío = no se carga nada.
+  // Solo se activa en producción, para no mezclar la vista previa con los datos reales.
+  gaId: 'G-SLN7QYLVXN',
+  // Respaldo de contactos (Google Apps Script de Angopi; ver docs/formulario-contacto.md).
+  // Vacío = el formulario solo abre WhatsApp, como antes. Solo se usa en producción.
+  formEndpoint: '',
   name: 'Angopi Agencia de Seguros',
   legalName: 'Agencia de Seguros Angopi Ltda.',
   nit: '900.297.260-8',
@@ -45,9 +60,6 @@ const LINKS = {
   tarifasSoat: 'https://www.angopi.co/files/TarifasSOAT2026.pdf',
   formatoNatural: 'https://www.angopi.co/files/PersonaNatural.pdf',
   formatoJuridica: 'https://www.angopi.co/files/PersonaJuridica.pdf',
-  formHogar: 'https://docs.google.com/forms/d/1TAo7LrC0siZLnIbMaW7OhMaIhCkh0wt3S9-GMLMse-8/viewform',
-  formVida: 'https://docs.google.com/forms/d/1jhKlNKV0RmiF_vYnM2TILmalbTB7pN3RMmf4kKX5buM/viewform',
-  formPyme: 'https://docs.google.com/forms/d/1MLlvlzY1D3Azez8c1_BHTGhq1pu_hM4kiUjwwk2MpLw/viewform',
   facebook: 'https://www.facebook.com/angopiltda',
   instagram: 'https://www.instagram.com/angopi_ltda',
   linkedin: 'https://co.linkedin.com/company/agencia-de-seguros-angopi-ltda',
@@ -243,12 +255,27 @@ function render(html, ctx) {
         if (!LINKS[k]) throw new Error(`Enlace desconocido: ${k}`);
         return esc(LINKS[k]);
       })
+      .replace(/\{\{site:formEndpoint\}\}/g, PROD ? esc(SITE.formEndpoint) : '')
       .replace(/\{\{site:(\w+)\}\}/g, (_, k) => esc(SITE[k]))
       .replace(/\{\{root\}\}/g, ctx.root)
       .replace(/\{\{year\}\}/g, String(new Date().getFullYear()));
   }
   const left = out.match(/\{\{[^}]+\}\}/);
   if (left) throw new Error(`Marcador sin resolver en ${ctx.path}: ${left[0]}`);
+  // Enlaces que salen a terceros: se marcan para Google (sponsored) y para medir clics (data-tipo).
+  const TIPOS = [
+    [/^https:\/\/(www\.suraenlinea\.com|surafinancia\.com\.co|angopi\.co\.agentemotor\.com)\//, 'proveedor'],
+    [/^https:\/\/docs\.google\.com\/forms\//, 'formulario'],
+    [/^https:\/\/calendly\.com\//, 'cita'],
+    [/^https:\/\/wa\.me\//, 'whatsapp'],
+  ];
+  out = out.replace(/<a ([^>]*?)href="([^"]+)"([^>]*)>/g, (m, a, href, b) => {
+    const t = TIPOS.find(([re]) => re.test(href));
+    if (!t) return m;
+    let rest = `${a}href="${href}"${b}`;
+    if (t[1] === 'proveedor') rest = rest.replace(/rel="noopener"/, 'rel="sponsored noopener"');
+    return `<a data-tipo="${t[1]}" ${rest}>`;
+  });
   return out;
 }
 
@@ -387,6 +414,9 @@ function layout(meta, body, ctx) {
   <link rel="manifest" href="${root}site.webmanifest">
   <link rel="preload" href="${root}assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${root}assets/css/styles.css?v=${SITE.version}">
+  ${SITE.gscToken ? `<meta name="google-site-verification" content="${SITE.gscToken}">` : ''}
+  ${PROD && SITE.gaId ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${SITE.gaId}"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${SITE.gaId}');</script>` : ''}
   ${jsonld}
 </head>
 <body>
@@ -492,20 +522,137 @@ for (const f of files) {
   const isNotFound = f === '404.html';
   const ctx = { root: isNotFound ? SITE.url : rootFor(path), path, absolute: isNotFound };
   const html = layout(meta, render(body, ctx), ctx);
-  const outFile = isNotFound ? join(ROOT, '404.html') : join(ROOT, path, 'index.html');
+  const outFile = isNotFound ? join(OUT, '404.html') : join(OUT, path, 'index.html');
   mkdirSync(dirname(outFile), { recursive: true });
   writeFileSync(outFile, html);
   if (!meta.noindex) sitemap.push({ loc: SITE.url + path, priority: path === '' ? '1.0' : '0.8' });
-  console.log('✓', outFile.replace(ROOT, '').replace(/\\/g, '/'));
+  console.log('✓', outFile.replace(OUT, '').replace(/\\/g, '/'));
+}
+
+
+// ---------------------------------------------------------------------------
+// Formularios propios (src/forms/*.json): se guardan en la hoja de Angopi y avisan por correo
+// ---------------------------------------------------------------------------
+function formField(f) {
+  const id = `f-${f.k}`;
+  const req = f.required ? ' required' : '';
+  const reqAttr = f.required ? ' data-req="1"' : '';
+  const hint = f.hint ? `<p class="field__hint" id="${id}-h">${esc(f.hint)}</p>` : '';
+  const err = `<p class="field__error" data-error-for="${f.k}"></p>`;
+  const wrapAttrs = `data-k="${f.k}" data-label="${esc(f.label)}"${reqAttr}`;
+  const lab = esc(f.label) + (f.required ? ' <span class="req" aria-hidden="true">*</span>' : '');
+  const describe = f.hint ? ` aria-describedby="${id}-h"` : '';
+  if (f.type === 'radio') {
+    return `<fieldset class="field choice-grid" ${wrapAttrs}><legend>${lab}</legend>${f.options
+      .map((o) => `<label class="choice"><input type="radio" name="${f.k}" value="${esc(o)}"><span>${esc(o)}</span></label>`)
+      .join('')}${hint}${err}</fieldset>`;
+  }
+  if (f.type === 'checkbox') {
+    return `<fieldset class="field choice-grid" ${wrapAttrs}><legend>${lab}</legend>${f.options
+      .map((o) => `<label class="choice"><input type="checkbox" name="${f.k}" value="${esc(o)}"><span>${esc(o)}</span></label>`)
+      .join('')}${hint}${err}</fieldset>`;
+  }
+  let control;
+  if (f.type === 'textarea') {
+    control = `<textarea class="textarea" id="${id}" name="${f.k}" rows="${f.rows || 3}"${f.placeholder ? ` placeholder="${esc(f.placeholder)}"` : ''}${describe}${req}></textarea>`;
+  } else if (f.type === 'select') {
+    control = `<select class="input" id="${id}" name="${f.k}"${describe}${req}><option value="">Elige una opción</option>${f.options.map((o) => `<option>${esc(o)}</option>`).join('')}</select>`;
+  } else {
+    const type = ['tel', 'email', 'date', 'number'].includes(f.type) ? f.type : 'text';
+    const extra = [
+      f.autocomplete ? `autocomplete="${f.autocomplete}"` : 'autocomplete="off"',
+      f.inputmode ? `inputmode="${f.inputmode}"` : '',
+      f.placeholder ? `placeholder="${esc(f.placeholder)}"` : '',
+      type === 'number' ? 'min="0" step="any"' : '',
+      type === 'date' ? 'data-hasta-hoy' : '',
+    ].filter(Boolean).join(' ');
+    control = `<input class="input" id="${id}" name="${f.k}" type="${type}" ${extra}${describe}${req}>`;
+  }
+  return `<div class="field" ${wrapAttrs}><label for="${id}">${lab}</label>${control}${hint}${err}</div>`;
+}
+
+function formBody(def) {
+  const total = def.steps.length + 1;
+  const steps = def.steps
+    .map(
+      (st, i) => `
+        <section class="cot-step" data-step="${i}"${i ? ' hidden' : ''} aria-labelledby="paso-${i}">
+          <h2 id="paso-${i}">${esc(st.title)}</h2>
+          ${st.intro ? `<p class="cot-step__intro">${esc(st.intro)}</p>` : ''}
+          <div class="cot-fields">${st.fields.map(formField).join('\n')}</div>
+        </section>`,
+    )
+    .join('');
+  const sensitive = def.sensitiveNote
+    ? `<label class="consent"><input type="checkbox" name="autorizacion_sensibles" data-label="Autorizó datos sensibles"><span>${esc(def.sensitiveNote)}</span></label>`
+    : '';
+  return `
+<section class="frame page-hero" aria-labelledby="titulo">
+  <nav class="breadcrumbs" aria-label="Ruta de navegación"><ol><li><a href="{{root}}">Inicio</a></li>${(def.crumbs || [])
+    .map(([n, h]) => `<li><a href="{{root}}${h}">${esc(n)}</a></li>`)
+    .join('')}<li aria-current="page">${esc(def.crumb)}</li></ol></nav>
+  <h1 id="titulo"><span class="dim">${esc(def.h1Dim)}</span> ${esc(def.h1)}</h1>
+  <p class="lead">${esc(def.lead)}</p>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="panel">
+      <div class="card cot-card">
+        <p class="cot-intro">${esc(def.intro || '')}</p>
+        <form class="form cotizador" data-cotizador data-formulario="${def.id}" data-producto="${esc(def.producto)}" data-endpoint="{{site:formEndpoint}}" data-total="${total}" novalidate>
+          <div class="cot-progress" aria-hidden="true"><span class="cot-progress__bar"></span></div>
+          <p class="cot-count" data-cot-count aria-live="polite">Paso 1 de ${total}</p>
+          ${steps}
+          <section class="cot-step" data-step="${def.steps.length}" hidden aria-labelledby="paso-final">
+            <h2 id="paso-final">Autorización</h2>
+            <p class="cot-step__intro">Casi listo. Para enviar tu solicitud necesitamos tu autorización.</p>
+            <div class="hp" aria-hidden="true" style="position:absolute;left:-9999px;height:0;overflow:hidden"><label>No llenar este campo<input type="text" name="sitio_web" tabindex="-1" autocomplete="off"></label></div>
+            <label class="consent"><input type="checkbox" name="autorizacion" data-label="Autorizó tratamiento de datos"><span>Autorizo a Agencia de Seguros Angopi Ltda. a tratar mis datos personales para cotizar y gestionar mi seguro, según la <a href="{{root}}politica-de-datos/" target="_blank" rel="noopener">política de tratamiento de datos</a>. Puedo pedir que los actualicen o los eliminen escribiendo a {{site:email}}.</span></label>
+            <p class="field__error" data-error-for="autorizacion"></p>
+            ${sensitive}
+          </section>
+          <div class="cot-nav">
+            <button class="btn btn--outline" type="button" data-prev hidden>Atrás</button>
+            <button class="btn btn--dark" type="button" data-next>Siguiente</button>
+            <button class="btn btn--dark" type="submit" data-submit hidden>Enviar solicitud</button>
+          </div>
+          <p class="form-card__status" data-status role="status" aria-live="polite"></p>
+          <noscript><p class="notice">Este formulario necesita JavaScript. Escríbenos por <a href="{{wa:¡Hola! Quiero cotizar: ${esc(def.producto)}.}}">WhatsApp</a>.</p></noscript>
+        </form>
+        <div class="cot-done" data-done hidden tabindex="-1">
+          <h2>¡Listo, recibimos tu solicitud!</h2>
+          <p>Un asesor de Angopi revisará tu información y te contactará pronto con las opciones. Si es urgente, escríbenos por WhatsApp.</p>
+          <div class="btn-row"><a class="btn btn--dark" href="{{wa:¡Hola! Acabo de enviar mi solicitud de ${esc(def.producto)} desde la página.}}" target="_blank" rel="noopener">Escribir por WhatsApp</a><a class="btn btn--outline" href="{{root}}">Volver al inicio</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>`;
+}
+
+const formsDir = join(SRC, 'forms');
+if (existsSync(formsDir)) {
+  for (const f of readdirSync(formsDir).filter((x) => x.endsWith('.json'))) {
+    const def = JSON.parse(readFileSync(join(formsDir, f), 'utf8'));
+    const meta = { title: def.title, ogTitle: def.ogTitle, description: def.description, path: def.path, nav: def.nav, crumb: def.crumb, schema: 'home' };
+    const ctx = { root: rootFor(def.path), path: def.path, absolute: false };
+    const html = layout(meta, render(formBody(def), ctx), ctx);
+    const outFile = join(OUT, def.path, 'index.html');
+    mkdirSync(dirname(outFile), { recursive: true });
+    writeFileSync(outFile, html);
+    sitemap.push({ loc: SITE.url + def.path, priority: '0.7' });
+    console.log('✓', outFile.replace(OUT, '').replace(/\\/g, '/'));
+  }
 }
 
 // Redirecciones de URLs antiguas
 for (const [from, anchor] of Object.entries(LEGACY)) {
   const target = SITE.url + anchor;
   const to = (rootFor(dirname(from).replace(/^\.$/, '')) || './') + anchor;
-  mkdirSync(dirname(join(ROOT, from)), { recursive: true });
+  mkdirSync(dirname(join(OUT, from)), { recursive: true });
   writeFileSync(
-    join(ROOT, from),
+    join(OUT, from),
     `<!doctype html>
 <html lang="es-CO">
 <head>
@@ -526,16 +673,16 @@ for (const [from, anchor] of Object.entries(LEGACY)) {
 
 sitemap.sort((a, b) => a.loc.localeCompare(b.loc));
 writeFileSync(
-  join(ROOT, 'sitemap.xml'),
+  join(OUT, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${sitemap.map((u) => `  <url><loc>${u.loc}</loc><changefreq>monthly</changefreq><priority>${u.priority}</priority></url>`).join('\n')}
 </urlset>
 `,
 );
-writeFileSync(join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}sitemap.xml\n`);
+writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}sitemap.xml\n`);
 writeFileSync(
-  join(ROOT, 'site.webmanifest'),
+  join(OUT, 'site.webmanifest'),
   JSON.stringify(
     {
       name: SITE.name,
@@ -554,3 +701,10 @@ writeFileSync(
   ) + '\n',
 );
 console.log('✓ sitemap.xml, robots.txt, site.webmanifest');
+
+if (PROD) {
+  for (const d of ['assets', 'files']) cpSync(join(ROOT, d), join(OUT, d), { recursive: true });
+  cpSync(join(ROOT, 'favicon.ico'), join(OUT, 'favicon.ico'));
+  cpSync(join(ROOT, 'scripts/htaccess.txt'), join(OUT, '.htaccess'));
+  console.log('✓ dist/ listo para subir a public_html (assets, favicon, .htaccess)');
+}

@@ -1,0 +1,139 @@
+{
+  "id": "salud",
+  "path": "cotizar/salud/",
+  "nav": "personas",
+  "crumbs": [
+    [
+      "Personas",
+      "personas/#salud"
+    ]
+  ],
+  "crumb": "Cotizar seguro de salud",
+  "title": "Cotizar seguro de salud | Angopi",
+  "ogTitle": "Cotiza tu seguro de salud | Angopi",
+  "description": "Cuéntanos lo básico y un asesor de Angopi cotiza tu seguro de salud con varias aseguradoras. Es gratis y sin compromiso.",
+  "producto": "Seguro de salud",
+  "h1Dim": "Cotiza tu",
+  "h1": "seguro de salud.",
+  "lead": "Con lo que nos cuentes, un asesor compara tu seguro de salud en varias aseguradoras y te escribe con las opciones. Es gratis y sin compromiso.",
+  "intro": "Estos datos nos permiten cotizar con diferentes aseguradoras y analizar las mejores alternativas para ti y los tuyos. Se usan únicamente para cotizar y se tratan con confidencialidad.",
+  "steps": [
+    {
+      "title": "Tus datos",
+      "intro": "Lo necesario para contactarte y personalizar tu cotización.",
+      "fields": [
+        {
+          "k": "nombre",
+          "label": "Nombre completo",
+          "type": "text",
+          "required": true,
+          "autocomplete": "name"
+        },
+        {
+          "k": "celular",
+          "label": "Celular o WhatsApp",
+          "type": "tel",
+          "required": true,
+          "autocomplete": "tel",
+          "placeholder": "+57"
+        },
+        {
+          "k": "correo",
+          "label": "Correo electrónico",
+          "type": "email",
+          "required": true,
+          "autocomplete": "email"
+        },
+        {
+          "k": "tipo_id",
+          "label": "Tipo de identificación",
+          "type": "select",
+          "options": [
+            "Cédula de ciudadanía",
+            "Cédula de extranjería",
+            "Pasaporte",
+            "NIT",
+            "Otro"
+          ]
+        },
+        {
+          "k": "documento",
+          "label": "Número de identificación",
+          "type": "text",
+          "inputmode": "text",
+          "hint": "Si prefieres, te lo pedimos por llamada."
+        },
+        {
+          "k": "nacimiento",
+          "label": "Fecha de nacimiento",
+          "type": "date",
+          "autocomplete": "bday"
+        },
+        {
+          "k": "direccion",
+          "label": "Dirección de residencia",
+          "type": "text",
+          "autocomplete": "street-address"
+        },
+        {
+          "k": "ciudad",
+          "label": "Ciudad",
+          "type": "text",
+          "autocomplete": "address-level2"
+        }
+      ]
+    },
+    {
+      "title": "Tu situación",
+      "intro": "Ayuda a encontrar el plan que mejor se ajusta a ti y a tu familia.",
+      "fields": [
+        {
+          "k": "ocupacion",
+          "label": "Ocupación",
+          "type": "text"
+        },
+        {
+          "k": "eps",
+          "label": "EPS",
+          "type": "text",
+          "sensitive": true
+        },
+        {
+          "k": "estado_civil",
+          "label": "Estado civil",
+          "type": "select",
+          "options": [
+            "Soltero(a)",
+            "Casado(a)",
+            "Unión libre",
+            "Separado(a) o divorciado(a)",
+            "Viudo(a)"
+          ]
+        },
+        {
+          "k": "hijos",
+          "label": "Número de hijos",
+          "type": "number",
+          "inputmode": "numeric"
+        },
+        {
+          "k": "plan_actual",
+          "label": "¿Tienes plan complementario o póliza de salud?",
+          "type": "radio",
+          "options": [
+            "Sí",
+            "No"
+          ],
+          "sensitive": true
+        },
+        {
+          "k": "plan_cual",
+          "label": "Si tienes, ¿cuál?",
+          "type": "text",
+          "sensitive": true
+        }
+      ]
+    }
+  ],
+  "sensitiveNote": "Entiendo que la EPS y mi plan de salud son datos sensibles, que responderlos es opcional y que los usarán solo para cotizar mi seguro."
+}

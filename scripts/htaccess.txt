@@ -1,0 +1,36 @@
+# Angopi — sitio estático
+RewriteEngine On
+# Siempre HTTPS y con www
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} !^www\. [NC]
+RewriteRule ^ https://www.angopi.co%{REQUEST_URI} [L,R=301]
+
+# Direcciones del sitio anterior que tienen equivalente en el nuevo
+RewriteRule ^contact\.html$ /contacto/ [L,R=301]
+
+# Una dirección que no existe muestra la página 404 (ya no el inicio)
+ErrorDocument 404 /404.html
+DirectoryIndex index.html
+
+# El registro interno de la publicación automática no debe verse desde internet
+<Files ".ftp-deploy-sync-state.json">
+  Require all denied
+</Files>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+</IfModule>
+
+# Se conserva lo que el hosting tenía: form-to-email.php, old/ (WordPress) y otros .php
+# siguen funcionando con la misma versión de PHP que usan hoy.
+# php -- BEGIN cPanel-generated handler, do not edit
+# Set the “ea-php70” package as the default “PHP” programming language.
+<IfModule mime_module>
+AddHandler application/x-httpd-ea-php70 .php .php7 .phtml
+</IfModule>
+# php -- END cPanel-generated handler, do not edit

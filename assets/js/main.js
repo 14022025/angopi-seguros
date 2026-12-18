@@ -415,6 +415,136 @@
     });
   });
 
+  // Medición de clics hacia proveedores, formularios, citas y WhatsApp (solo si Analytics está cargado)
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-tipo]');
+    if (!a || typeof window.gtag !== 'function') return;
+    var destino = '';
+    try { destino = new URL(a.href).hostname; } catch (err) { /* sin destino */ }
+    window.gtag('event', 'clic_' + a.getAttribute('data-tipo'), {
+      destino: destino, texto: (a.textContent || '').trim().slice(0, 60), pagina: location.pathname,
+    });
+  });
+
+  // /contacto/?necesidad=hogar|vida|auto|arriendo|empresa|otro deja marcada la opción
+  (function () {
+    var q = new URLSearchParams(location.search).get('necesidad');
+    var mapa = { auto: 'Mi carro o moto', vida: 'Mi vida o mi salud', salud: 'Mi vida o mi salud', hogar: 'Mi hogar', arriendo: 'Un arriendo', empresa: 'Mi empresa', otro: 'Otra cosa' };
+    if (!q || !mapa[q]) return;
+    var radio = document.querySelector('form[data-whatsapp] input[name="necesidad"][value="' + mapa[q] + '"]');
+    if (radio) radio.checked = true;
+  })();
+
+
+  // Cotizadores propios (por pasos): se guardan en la hoja de Angopi y avisan por correo
+  Array.prototype.forEach.call(document.querySelectorAll('form[data-cotizador]'), function (form) {
+    var hoy = new Date().toISOString().slice(0, 10);
+    Array.prototype.forEach.call(form.querySelectorAll('input[data-hasta-hoy]'), function (d) { d.max = hoy; });
+    var steps = Array.prototype.slice.call(form.querySelectorAll('.cot-step'));
+    var total = steps.length;
+    var now = 0;
+    var btnPrev = form.querySelector('[data-prev]');
+    var btnNext = form.querySelector('[data-next]');
+    var btnSend = form.querySelector('[data-submit]');
+    var status = form.querySelector('[data-status]');
+    var count = form.querySelector('[data-cot-count]');
+    var bar = form.querySelector('.cot-progress__bar');
+    var done = form.parentNode.querySelector('[data-done]');
+
+    function fieldValue(box) {
+      var k = box.getAttribute('data-k');
+      var checked = box.querySelectorAll('input[type="radio"]:checked, input[type="checkbox"]:checked');
+      if (box.querySelector('input[type="radio"], input[type="checkbox"]')) {
+        return Array.prototype.map.call(checked, function (c) { return c.value; }).join(', ');
+      }
+      var el = form.elements[k];
+      return el ? String(el.value || '').trim() : '';
+    }
+    function setErr(k, msg) {
+      var h = form.querySelector('[data-error-for="' + k + '"]');
+      if (h) h.textContent = msg || '';
+      var el = form.elements[k];
+      if (el && el.setAttribute && el.type !== 'radio' && el.type !== 'checkbox') el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    }
+    function validate(i) {
+      var first = null;
+      Array.prototype.forEach.call(steps[i].querySelectorAll('[data-k]'), function (box) {
+        var k = box.getAttribute('data-k');
+        var v = fieldValue(box);
+        var msg = '';
+        var type = (form.elements[k] && form.elements[k].type) || '';
+        if (box.getAttribute('data-req') && !v) msg = 'Este dato es obligatorio.';
+        else if (v && type === 'tel' && !/^[+()\d\s-]{7,20}$/.test(v)) msg = 'Escribe un número válido.';
+        else if (v && type === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) msg = 'Revisa tu correo, parece que le falta algo.';
+        setErr(k, msg);
+        if (msg && !first) first = form.elements[k] && form.elements[k].length && form.elements[k][0] ? form.elements[k][0] : form.elements[k];
+      });
+      if (i === total - 1 && !form.elements.autorizacion.checked) {
+        setErr('autorizacion', 'Necesitamos tu autorización para enviar tu solicitud.');
+        if (!first) first = form.elements.autorizacion;
+      } else if (i === total - 1) setErr('autorizacion', '');
+      if (first) { first.focus(); if (status) status.textContent = 'Revisa los campos marcados.'; return false; }
+      if (status) status.textContent = '';
+      return true;
+    }
+    function show(i, inicial) {
+      steps.forEach(function (st, n) { st.hidden = n !== i; });
+      now = i;
+      btnPrev.hidden = i === 0;
+      btnNext.hidden = i === total - 1;
+      btnSend.hidden = i !== total - 1;
+      count.textContent = 'Paso ' + (i + 1) + ' de ' + total;
+      bar.style.width = (((i + 1) / total) * 100) + '%';
+      if (inicial) return;
+      var h = steps[i].querySelector('h2');
+      if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+      form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    btnNext.addEventListener('click', function () { if (validate(now)) show(now + 1); });
+    btnPrev.addEventListener('click', function () { show(now - 1); });
+    show(0, true);
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!validate(now)) return;
+      var campos = [];
+      Array.prototype.forEach.call(form.querySelectorAll('[data-k]'), function (box) {
+        campos.push({ k: box.getAttribute('data-k'), e: box.getAttribute('data-label'), v: fieldValue(box) });
+      });
+      var sens = form.elements.autorizacion_sensibles;
+      var payload = {
+        formulario: form.getAttribute('data-formulario'),
+        producto: form.getAttribute('data-producto'),
+        pagina: location.href,
+        autorizacion: 'si',
+        sensibles: sens ? (sens.checked ? 'si' : 'no') : '',
+        trampa: (form.elements.sitio_web && form.elements.sitio_web.value) || '',
+        campos: campos,
+      };
+      var endpoint = form.getAttribute('data-endpoint');
+      if (!endpoint) {
+        status.textContent = 'Esta es una vista previa: el envío se activa cuando el sitio se publique.';
+        return;
+      }
+      btnSend.disabled = true;
+      status.textContent = 'Enviando…';
+      var fallo = function () {
+        btnSend.disabled = false;
+        status.innerHTML = 'No pudimos enviar tu solicitud. Tus datos siguen aquí: intenta de nuevo o escríbenos por <a href="https://wa.me/' + WHATSAPP + '" target="_blank" rel="noopener">WhatsApp</a>.';
+      };
+      fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
+        .then(function (r) { return r.json(); })
+        .then(function (r) {
+          if (!r || !r.ok) return fallo();
+          form.hidden = true;
+          done.hidden = false;
+          done.focus();
+          if (typeof window.gtag === 'function') window.gtag('event', 'solicitud_enviada', { formulario: payload.formulario });
+        })
+        .catch(fallo);
+    });
+  });
+
   // Formularios que arman un mensaje de WhatsApp
   var forms = document.querySelectorAll('form[data-whatsapp]');
   Array.prototype.forEach.call(forms, function (form) {
@@ -467,6 +597,19 @@
       if (correo) lines.push('Correo: ' + correo);
       if (ciudad) lines.push('Ciudad: ' + ciudad);
       if (mensaje) lines.push('Mensaje: ' + mensaje);
+
+      // Respaldo: copia de la solicitud a la hoja de Angopi (si hay endpoint). Nunca frena WhatsApp.
+      var endpoint = form.getAttribute('data-endpoint');
+      var trampa = (data.get('sitio_web') || '').toString();
+      if (endpoint && !trampa) {
+        try {
+          var cuerpo = new URLSearchParams({
+            necesidad: necesidad, nombre: nombre, telefono: telefono, correo: correo,
+            ciudad: ciudad, mensaje: mensaje, autorizacion: 'si', pagina: location.href,
+          });
+          fetch(endpoint, { method: 'POST', mode: 'no-cors', body: cuerpo, keepalive: true }).catch(function () {});
+        } catch (err) { /* sigue a WhatsApp */ }
+      }
 
       var url = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(lines.join('\n'));
       if (status) status.textContent = 'Abriendo WhatsApp con tu mensaje…';
