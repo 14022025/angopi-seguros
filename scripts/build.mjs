@@ -606,20 +606,25 @@ function formBody(def) {
   const sensitive = def.sensitiveNote
     ? `<label class="consent"><input type="checkbox" name="autorizacion_sensibles" data-label="Autorizó datos sensibles"><span>${esc(def.sensitiveNote)}</span></label>`
     : '';
+  const online = def.online ? `<a class="btn btn--light" href="{{link:${def.online.link}}}" target="_blank" rel="noopener">${esc(def.online.label)}{{icon:external:icon--sm}}</a>` : '';
   return `
-<section class="frame page-hero" aria-labelledby="titulo">
-  <nav class="breadcrumbs" aria-label="Ruta de navegación"><ol><li><a href="{{root}}">Inicio</a></li>${(def.crumbs || [])
-    .map(([n, h]) => `<li><a href="{{root}}${h}">${esc(n)}</a></li>`)
-    .join('')}<li aria-current="page">${esc(def.crumb)}</li></ol></nav>
-  <h1 id="titulo"><span class="dim">${esc(def.h1Dim)}</span> ${esc(def.h1)}</h1>
-  <p class="lead">${esc(def.lead)}</p>
-</section>
-
-<section class="section">
-  <div class="container">
-    <div class="panel">
+<section class="cot-wrap">
+  <div class="cot-grid">
+    <aside class="frame cot-side" aria-labelledby="titulo">
+      <nav class="breadcrumbs" aria-label="Ruta de navegación"><ol><li><a href="{{root}}">Inicio</a></li>${(def.crumbs || [])
+        .map(([n, h]) => `<li><a href="{{root}}${h}">${esc(n)}</a></li>`)
+        .join('')}<li aria-current="page">${esc(def.crumb)}</li></ol></nav>
+      <h1 id="titulo"><span class="dim">${esc(def.h1Dim)}</span> ${esc(def.h1)}</h1>
+      <p class="lead">${esc(def.lead)}</p>
+      <ol class="cot-how">
+        <li><b>1</b><span>Llenas tus datos en ${total}&nbsp;pasos</span></li>
+        <li><b>2</b><span>Un asesor compara varias aseguradoras</span></li>
+        <li><b>3</b><span>Te escribe con las opciones</span></li>
+      </ol>
+      ${def.intro ? `<p class="cot-intro">${esc(def.intro)}</p>` : ''}
+      <div class="cot-alt">${online}<a class="cot-alt__wa" href="{{wa:¡Hola! Quiero cotizar: ${esc(def.producto)}.}}" target="_blank" rel="noopener">{{icon:whatsapp}}Prefiero escribir por WhatsApp</a></div>
+    </aside>
       <div class="card cot-card">
-        <p class="cot-intro">${esc(def.intro || '')}</p>
         <form class="form cotizador" data-cotizador data-formulario="${def.id}" data-producto="${esc(def.producto)}" data-endpoint="{{site:formEndpoint}}" data-total="${total}" novalidate>
           <div class="cot-progress" aria-hidden="true"><span class="cot-progress__bar"></span></div>
           <p class="cot-count" data-cot-count aria-live="polite">Paso 1 de ${total}</p>
@@ -646,7 +651,6 @@ function formBody(def) {
           <div class="btn-row"><a class="btn btn--dark" href="{{wa:¡Hola! Acabo de enviar mi solicitud de ${esc(def.producto)} desde la página.}}" target="_blank" rel="noopener">Escribir por WhatsApp</a><a class="btn btn--outline" href="{{root}}">Volver al inicio</a></div>
         </div>
       </div>
-    </div>
   </div>
 </section>`;
 }
@@ -655,7 +659,7 @@ const formsDir = join(SRC, 'forms');
 if (existsSync(formsDir)) {
   for (const f of readdirSync(formsDir).filter((x) => x.endsWith('.json'))) {
     const def = JSON.parse(readFileSync(join(formsDir, f), 'utf8'));
-    const meta = { title: def.title, ogTitle: def.ogTitle, description: def.description, path: def.path, nav: def.nav, crumb: def.crumb, schema: 'home' };
+    const meta = { title: def.title, ogTitle: def.ogTitle, description: def.description, path: def.path, nav: def.nav, crumb: def.crumb, schema: 'home', light: true };
     const ctx = { root: rootFor(def.path), path: def.path, absolute: false };
     const html = layout(meta, render(formBody(def), ctx), ctx);
     const outFile = join(OUT, def.path, 'index.html');

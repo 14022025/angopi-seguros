@@ -68,7 +68,13 @@
           "label": "Fecha de nacimiento",
           "type": "date",
           "autocomplete": "bday"
-        },
+        }
+      ]
+    },
+    {
+      "title": "Más del tomador",
+      "intro": "Su relación con el estudiante y dónde vive.",
+      "fields": [
         {
           "k": "parentesco",
           "label": "Parentesco con el estudiante",
