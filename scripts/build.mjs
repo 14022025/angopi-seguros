@@ -304,12 +304,12 @@ function agencySchema() {
     name: SITE.legalName,
     alternateName: 'ANGOPI',
     slogan: 'Te guardamos la espalda.',
-    description: 'Agencia de seguros multi-productos en Barranquilla desde 1955. Ayudamos a personas y empresas a proteger lo que más valoran.',
+    description: 'Agencia de seguros en Barranquilla desde 1955. Ayudamos a personas y empresas a proteger lo que más valoran.',
     foundingDate: '1955',
     taxID: SITE.nit,
     url: SITE.url,
     logo: `${SITE.url}assets/img/logo-angopi.png`,
-    image: `${SITE.url}assets/img/og-portada.jpg`,
+    image: `${SITE.url}assets/img/og-angopi.jpg`,
     telephone: SITE.phone1Raw,
     email: SITE.email,
     address: {
@@ -401,7 +401,7 @@ function layout(meta, body, ctx) {
   <meta property="og:title" content="${esc(ogTitle)}">
   <meta property="og:description" content="${esc(meta.description)}">
   <meta property="og:url" content="${esc(canonical)}">
-  <meta property="og:image" content="${SITE.url}assets/img/og-portada.jpg">
+  <meta property="og:image" content="${SITE.url}assets/img/og-angopi.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="En Angopi te guardamos la espalda">
@@ -410,9 +410,7 @@ function layout(meta, body, ctx) {
   <link rel="icon" type="image/png" sizes="32x32" href="${root}assets/img/icons/favicon-32.png">
   <link rel="apple-touch-icon" href="${root}assets/img/icons/apple-touch-icon.png">
   <link rel="manifest" href="${root}site.webmanifest">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700&family=Roboto+Mono:wght@700&display=swap">
+  <link rel="preload" href="${root}assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${root}assets/css/styles.css?v=${SITE.version}">
   ${SITE.gscToken ? `<meta name="google-site-verification" content="${SITE.gscToken}">` : ''}
   ${PROD && SITE.gaId ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${SITE.gaId}"></script>
@@ -461,7 +459,7 @@ ${body}
         <div class="footer-brand">
           <img src="${root}assets/img/logo-angopi.png" alt="ANGOPI Agencia de Seguros" width="568" height="191" loading="lazy">
           <p class="footer-claim">Te guardamos la espalda.</p>
-          <p>Agencia de seguros multi-productos. En Barranquilla desde 1955.</p>
+          <p>Seguros para ti, tu familia y tu empresa. En&nbsp;Barranquilla desde 1955.</p>
           <ul class="social" aria-label="Redes sociales">
             <li><a href="${LINKS.facebook}" target="_blank" rel="noopener" aria-label="Facebook">${icon('facebook')}</a></li>
             <li><a href="${LINKS.instagram}" target="_blank" rel="noopener" aria-label="Instagram">${icon('instagram')}</a></li>
