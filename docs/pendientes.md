@@ -5,7 +5,8 @@
 - [ ] Crear la hoja de Google en la cuenta de Angopi, pegar `docs/contactos-apps-script.gs`, ejecutar `preparar`, publicar como app web y poner la URL en `SITE.formEndpoint`.
 - [ ] Unir el PR a `main`; luego activar la publicación (secretos `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`; variable `FTP_DIR=/`; variable `DEPLOY_ACTIVO=true`).
 - [ ] Confirmar licencia de las fotos de Moto, Viaje y Estudiantil (Magnific); foto propia del SOAT; las 8 del carrusel.
-- [ ] Añadir enlace de X al pie (falta la URL); acortar la descripción del inicio (~160 caracteres); orden del carrusel (Auto, Arrendamiento, Viaje primero).
+- [ ] Añadir enlace de X al pie (falta la URL).
+- [x] Descripción del inicio acortada y carrusel en orden (Carro, Arrendamiento, Viaje primero).
 - [ ] Vincular Analytics con Search Console; enviar `sitemap.xml` el día del lanzamiento; conectar Angopi en el panel de Kaiva OS.
 - [ ] Google Maps: web, horario y fotos en la ficha; reseñas reales (fase 2: páginas por búsqueda grande).
 
@@ -30,3 +31,8 @@
 7. ¿Siguen `about.html`, `pagos.html`, `login.html` y `form-to-email.php`, o se pueden retirar?
 8. ¿Quién es el dueño de `angopi.ltda@gmail.com`? Cambiar su contraseña (viajó por correo) y activar verificación en dos pasos.
 9. Enlace vigente del sitio: el de `theo272004.github.io`; el del 3 dic fue de `14022025.github.io`.
+
+## Encontrado en la web vieja (16 dic)
+- Página `pagos.html` con portales de pago de 8 aseguradoras; casi todos los enlaces ya no sirven (404). Decidir si hay sección de pagos y pedir los enlaces actuales.
+- Segundo WhatsApp `573022268682` (Pagos, Formatos, Nosotros) vs `573013631792`: ¿cuál es el oficial?
+- Enlace a una carpeta de Drive en el pie viejo y Linktree `linktr.ee/AgenciaSegurosAngopi`: ¿se conservan?

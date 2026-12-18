@@ -438,6 +438,8 @@
 
   // Cotizadores propios (por pasos): se guardan en la hoja de Angopi y avisan por correo
   Array.prototype.forEach.call(document.querySelectorAll('form[data-cotizador]'), function (form) {
+    var hoy = new Date().toISOString().slice(0, 10);
+    Array.prototype.forEach.call(form.querySelectorAll('input[data-hasta-hoy]'), function (d) { d.max = hoy; });
     var steps = Array.prototype.slice.call(form.querySelectorAll('.cot-step'));
     var total = steps.length;
     var now = 0;
