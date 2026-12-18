@@ -1,6 +1,6 @@
 // Generador estático de ANGOPI. Sin dependencias: `node scripts/build.mjs`.
 // Lee src/pages/*.html (con front matter) y escribe el sitio listo en la raíz del repo.
-import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, cpSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, cpSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
@@ -12,6 +12,8 @@ const SRC = join(ROOT, 'src');
 // en la carpeta dist/ (lista para subir al cPanel) y NO toca la vista previa de GitHub Pages.
 const PROD = process.argv.includes('--prod');
 const OUT = PROD ? join(ROOT, 'dist') : ROOT;
+// En producción se parte de una carpeta limpia: nada de archivos viejos que ya no existen
+if (PROD) rmSync(OUT, { recursive: true, force: true });
 
 // ---------------------------------------------------------------------------
 // Configuración del sitio
