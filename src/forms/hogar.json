@@ -124,7 +124,13 @@
           "label": "Área construida (m²)",
           "type": "number",
           "inputmode": "decimal"
-        },
+        }
+      ]
+    },
+    {
+      "title": "El edificio",
+      "intro": "Seguridad y ubicación dentro del edificio.",
+      "fields": [
         {
           "k": "vigilancia",
           "label": "Tipo de vigilancia",
@@ -164,7 +170,7 @@
       ]
     },
     {
-      "title": "Valores y contenidos",
+      "title": "Valores asegurables",
       "intro": "Aquí van los valores asegurables del inmueble y de lo que hay dentro. Al contratar la póliza de hogar se entrega un valor total de contenidos por rubro (muebles y enseres, equipos eléctricos y electrónicos, contenidos especiales y equipos móviles y portátiles). Cuando un rubro supera el límite, hay que especificarlo y relacionar esos contenidos.",
       "fields": [
         {
@@ -190,28 +196,40 @@
           "inputmode": "numeric",
           "placeholder": "$",
           "hint": "Valor sumado de todos los equipos eléctricos y electrónicos: televisores, lavadoras, aires acondicionados, computadores, equipos de sonido, etc."
-        },
+        }
+      ]
+    },
+    {
+      "title": "Lo que hay dentro",
+      "intro": "Si no tienes el detalle, escribe un valor aproximado o déjalo en blanco.",
+      "fields": [
         {
           "k": "valor_moviles",
           "label": "Valor de equipos móviles o portátiles",
           "type": "textarea",
-          "rows": 3,
+          "rows": 2,
           "hint": "Valor individual y discriminado de elementos que quieres que tengan cobertura fuera de la vivienda: cámara especial, bicicleta, computador portátil, etc."
         },
         {
           "k": "contenido_fijo",
           "label": "Contenido fijo de más de $10.000.000",
           "type": "textarea",
-          "rows": 3,
+          "rows": 2,
           "hint": "Relaciona los bienes tuyos, de tus familiares que conviven contigo o de tu personal doméstico, que estén dentro del inmueble, se usen en la actividad familiar y superen $10.000.000 cada uno. No incluye contenidos móviles, portátiles ni joyas. Ejemplo: mesa de comedor marca X, valor $12.000.000; TV marca X, año X, valor $15.000.000."
         },
         {
           "k": "contenidos_moviles",
           "label": "Contenidos móviles y portátiles de más de $2.000.000",
           "type": "textarea",
-          "rows": 3,
+          "rows": 2,
           "hint": "Bienes que por su naturaleza se pueden usar fuera de la vivienda: bicicletas, cámaras, tablets, videojuegos, computadores portátiles, instrumentos musicales, etc. Los que superen $8.000.000 necesitan factura o avalúo. Ejemplo: computador marca X, año X, valor $12.000.000 (adjunto factura)."
-        },
+        }
+      ]
+    },
+    {
+      "title": "Objetos de valor",
+      "intro": "Joyas u obras de arte, solo si quieres asegurarlas aparte.",
+      "fields": [
         {
           "k": "joyas",
           "label": "Joyas de más de $2.000.000",

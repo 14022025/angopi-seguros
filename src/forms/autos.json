@@ -16,7 +16,8 @@
   "h1Dim": "Cotiza tu",
   "h1": "seguro de autos.",
   "lead": "Cuéntanos de tu carro y un asesor compara tu seguro de autos en varias aseguradoras y te escribe con las opciones. Es gratis y sin compromiso.",
-  "intro": "Son los datos mínimos para cotizar. ¿Prefieres hacerlo tú mismo? También puedes cotizar en línea con SURA desde la página de Personas.",
+  "intro": "Son los datos mínimos para cotizar. ¿Prefieres hacerlo tú mismo? Cotiza en línea con SURA aquí abajo.",
+  "online": { "label": "Cotizar en línea con SURA", "link": "suraAutos" },
   "steps": [
     {
       "title": "Tus datos",

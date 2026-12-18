@@ -1876,8 +1876,8 @@ html:not(.js) .quoter__wait { display: none; }
 @media (prefers-reduced-motion: reduce) { .js [data-juntas] img { transition: none; } }
 
 /* Cotizadores propios por pasos */
-.cot-card { padding: clamp(20px, 1rem + 1.6vw, 40px); max-width: 760px; margin-inline: auto; }
-.cot-intro { color: var(--muted); margin-bottom: 20px; }
+.cot-card { padding: clamp(20px, 1rem + 1.6vw, 36px); }
+
 .cot-progress { height: 6px; border-radius: 999px; background: var(--panel); overflow: hidden; }
 .cot-progress__bar { display: block; height: 100%; width: 0; background: var(--blue-600, #418ef2); border-radius: 999px; transition: width 0.3s ease; }
 .cot-count { margin: 10px 0 18px; font-size: var(--fs-xs); font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
@@ -1925,3 +1925,96 @@ body { font-weight: 500; }
   .cta__channels a, .cta__channels span { padding: 0 11px; font-size: 0.875rem; }
 }
 @media (max-width: 374px) { .cta__channels a, .cta__channels span { padding: 0 8px; font-size: 0.8125rem; } }
+
+/* ---------- Páginas de cotizar: todo en una pantalla ----------
+   Computador: título y pasos a la izquierda (azul), formulario a la derecha.
+   Celular: título corto arriba y el formulario enseguida. */
+.cot-wrap { padding: 96px var(--gutter) 20px; }
+.cot-grid { display: grid; gap: 16px; max-width: 1240px; margin-inline: auto; align-items: stretch; }
+.cot-side.frame { margin: 0; display: flex; flex-direction: column; gap: 14px; padding: clamp(22px, 1rem + 1.6vw, 40px); background-color: var(--blue); }
+.cot-side .breadcrumbs { margin: 0; }
+.cot-side h1 { font-size: clamp(1.9rem, 1.1rem + 2.4vw, 3.1rem); line-height: 1.04; letter-spacing: -0.03em; }
+.cot-side .lead { margin: 0; color: #fff; font-size: var(--fs-md); }
+.cot-how { list-style: none; display: grid; gap: 10px; margin-top: 6px; }
+.cot-how li { display: flex; align-items: center; gap: 12px; color: #fff; font-weight: 600; }
+.cot-how b { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #fff; color: var(--blue); font-size: 0.875rem; }
+.cot-side .cot-intro { margin: 0; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.3); color: #fff; font-size: var(--fs-sm); }
+.cot-alt { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: auto; padding-top: 6px; }
+.cot-alt__wa { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.cot-alt__wa .icon { width: 18px; height: 18px; }
+.cot-card { margin: 0; }
+.cot-count { margin: 10px 0 12px; }
+.cot-step__intro { margin-bottom: 16px; }
+.cot-fields { gap: 14px 16px; }
+.nw { white-space: nowrap; }
+@media (min-width: 640px) {
+  .cot-fields { grid-template-columns: 1fr 1fr; }
+  .cot-fields > fieldset, .cot-fields > .field:has(textarea) { grid-column: 1 / -1; }
+}
+@media (min-width: 960px) {
+  .cot-wrap { min-height: 100svh; display: flex; align-items: center; padding-top: 100px; padding-bottom: 24px; }
+  .cot-grid { width: 100%; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+}
+@media (max-width: 959px) {
+  .cot-wrap { padding-top: 88px; }
+  .cot-how, .cot-side .cot-intro { display: none; }
+  .cot-side { gap: 10px; }
+  .cot-side .lead { font-size: var(--fs-sm); }
+}
+@media (min-width: 960px) and (max-height: 820px) {
+  .cot-wrap { padding-top: 92px; padding-bottom: 16px; }
+  .cot-side { gap: 10px; }
+  .cot-side h1 { font-size: clamp(1.8rem, 1rem + 2vw, 2.6rem); }
+  .cot-how { gap: 6px; }
+  .cot-fields { gap: 10px 16px; }
+  .cot-step h2 { font-size: 1.3rem; }
+  .cot-step__intro { margin-bottom: 10px; }
+}
+@media (max-width: 959px) {
+  .cot-side h1 { font-size: clamp(1.7rem, 1.2rem + 2vw, 2.2rem); }
+  .cot-side .breadcrumbs { font-size: var(--fs-xs); }
+  .cot-alt { padding-top: 0; }
+}
+@media (min-width: 960px) { .cot-fields .textarea { min-height: 0; height: 64px; } .cot-fields { align-items: start; } .cot-fields .field__hint { font-size: var(--fs-xs); line-height: 1.45; } }
+@media (max-width: 959px) { .cot-side .lead { display: none; } }
+.cotizador.form { gap: 0; } .cotizador .cot-nav { margin-top: 18px; } .cotizador .cot-step .consent + .field__error, .cotizador .consent + .consent { margin-top: 12px; }
+
+/* ---------- Tarifas SOAT 2026 ---------- */
+.soat-jump { margin-bottom: 20px; }
+.soat-jump .jump { justify-content: center; margin-top: 0; }
+.soat-list { display: grid; gap: 16px; }
+.soat-card { padding: clamp(20px, 1rem + 1.4vw, 32px); scroll-margin-top: 100px; }
+.soat-card__head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.soat-card__icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--blue); color: #fff; flex: none; }
+.soat-card__icon .icon { width: 24px; height: 24px; }
+.soat-card__kicker { font-family: var(--font-mono); font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue); }
+.soat-card h2 { font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.75rem); line-height: 1.15; }
+.soat-sub { margin: 18px 0 8px; font-size: var(--fs-base); color: var(--ink); }
+.soat-table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+.soat-table th { padding: 10px 12px; text-align: left; font-size: var(--fs-xs); font-weight: 700; color: var(--muted); border-bottom: 1px solid var(--line); }
+.soat-table td { padding: 14px 12px; border-bottom: 1px solid var(--line); }
+.soat-table tr:last-child td { border-bottom: 0; }
+.soat-table .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.soat-table .cod { color: var(--muted); width: 72px; }
+.soat-table .veh { font-weight: 600; color: var(--ink); }
+.soat-table .tot { font-size: 1.125rem; font-weight: 700; color: var(--blue); }
+.soat-note { margin-top: 24px; text-align: center; color: var(--muted); font-size: var(--fs-sm); }
+.soat .container { max-width: 1040px; }
+@media (max-width: 639px) {
+  .soat-table thead { display: none; }
+  .soat-table, .soat-table tbody, .soat-table tr, .soat-table td { display: block; }
+  .soat-table tr { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .soat-table tr:last-child { border-bottom: 0; }
+  .soat-table td { padding: 0; border: 0; }
+  .soat-table .cod { display: none; }
+  .soat-table .veh { grid-column: 1; }
+  .soat-table .tot { grid-column: 2; grid-row: 1; }
+  .soat-table td[data-l="Prima"], .soat-table td[data-l="Contribución"] { grid-column: 1 / -1; text-align: left; font-size: var(--fs-sm); color: var(--muted); }
+  .soat-table td[data-l="Prima"]::before { content: "Prima "; }
+  .soat-table td[data-l="Contribución"]::before { content: "Contribución "; }
+  .soat-table td[data-l="Prima"], .soat-table td[data-l="Contribución"] { display: inline; }
+}
+@media (max-width: 639px) {
+  .soat-jump .jump { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
+  .soat-jump .chip { white-space: nowrap; }
+}
