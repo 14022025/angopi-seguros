@@ -440,11 +440,6 @@
   Array.prototype.forEach.call(document.querySelectorAll('form[data-cotizador]'), function (form) {
     var hoy = new Date().toISOString().slice(0, 10);
     Array.prototype.forEach.call(form.querySelectorAll('input[data-hasta-hoy]'), function (d) { d.max = hoy; });
-    // /cotizar/otros/?seguro=Moto deja elegida esa opción
-    new URLSearchParams(location.search).forEach(function (v, k) {
-      var el = form.elements[k];
-      if (el && el.tagName === 'SELECT') { Array.prototype.forEach.call(el.options, function (o) { if (o.value === v || o.text === v) el.value = o.value; }); }
-    });
     var steps = Array.prototype.slice.call(form.querySelectorAll('.cot-step'));
     var total = steps.length;
     var now = 0;

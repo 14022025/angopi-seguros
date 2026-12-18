@@ -4,7 +4,7 @@
  *
  * Pasos: 1) pegar este código  2) revisar los correos de AVISAR_A (hoy angopi.ltda@gmail.com, según el brief de Angopi)  3) ejecutar «preparar» una vez
  *        4) Implementar → Aplicación web (Ejecutar como: yo · Acceso: cualquier persona).
- * Cada formulario tiene su pestaña: Contactos, Vida, Salud, Hogar, Estudiantil, Autos, Otros seguros.
+ * Cada formulario tiene su pestaña: Contactos, Vida, Salud, Hogar, Estudiantil, Autos.
  */
 
 // ⚠️ Correos que reciben el aviso, por formulario (varios separados por coma). Según el brief de Angopi, todos van a angopi.ltda@gmail.com.
@@ -15,10 +15,9 @@ var AVISAR_A = {
   hogar: 'angopi.ltda@gmail.com',
   estudiantil: 'angopi.ltda@gmail.com',
   autos: 'angopi.ltda@gmail.com',
-  otros: 'angopi.ltda@gmail.com',
 };
 
-var PESTANAS = { contacto: 'Contactos', vida: 'Vida', salud: 'Salud', hogar: 'Hogar', estudiantil: 'Estudiantil', autos: 'Autos', otros: 'Otros seguros' };
+var PESTANAS = { contacto: 'Contactos', vida: 'Vida', salud: 'Salud', hogar: 'Hogar', estudiantil: 'Estudiantil', autos: 'Autos' };
 var ESTADOS = ['Nuevo', 'Contactado', 'Cotizando', 'Cerrado', 'No interesa'];
 var COLORES = { 'Nuevo': '#FFE08A', 'Contactado': '#BFD7FF', 'Cotizando': '#D9C8F5', 'Cerrado': '#BDE8C8', 'No interesa': '#E3E3E3' };
 var AZUL = '#418EF2';
