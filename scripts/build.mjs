@@ -444,8 +444,8 @@ function layout(meta, body, ctx) {
   <header class="nav-shell${meta.light ? '' : ' on-dark'}">
     <div class="nav-bar">
       <a class="brand" href="${root || './'}" aria-label="Angopi Agencia de Seguros, ir al inicio">
-        <img class="brand__dark" src="${root}assets/img/logo-angopi.png" alt="ANGOPI Agencia de Seguros" width="568" height="191">
-        <img class="brand__light" src="${root}assets/img/logo-angopi-blanco.png" alt="ANGOPI Agencia de Seguros" width="568" height="191">
+        <img class="brand__dark" src="${root}assets/img/logo-angopi.png" alt="ANGOPI Agencia de Seguros" width="568" height="191" fetchpriority="high" decoding="async">
+        <img class="brand__light" src="${root}assets/img/logo-angopi-blanco.png" alt="ANGOPI Agencia de Seguros" width="568" height="191" fetchpriority="high" decoding="async">
       </a>
       <nav aria-label="Principal">
         <ul class="nav-links">${NAV.map((n) => `<li><a href="${root}${n.href}"${n.key && n.key === meta.nav ? ' aria-current="page"' : ''}>${n.label}</a></li>`).join('')}</ul>
