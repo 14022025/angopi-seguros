@@ -22,18 +22,28 @@ description: Cuánto cuesta el SOAT en 2026 según tu vehículo: motos, carros f
 path: tarifas-soat/
 nav: personas
 crumb: Tarifas SOAT 2026
+light: true
 ---
 <!-- Página generada con scripts/tarifas-soat.mjs: editar src/data/tarifas-soat-2026.json, no este archivo -->
-<section class="frame page-hero" aria-labelledby="titulo">
-  <nav class="breadcrumbs" aria-label="Ruta de navegación"><ol><li><a href="{{root}}">Inicio</a></li><li><a href="{{root}}personas/#soat">Personas</a></li><li aria-current="page">Tarifas SOAT 2026</li></ol></nav>
-  <h1 id="titulo"><span class="dim">Tarifas</span> SOAT 2026.</h1>
-  <p class="lead">Busca la clase de tu vehículo. El total a pagar ya incluye la contribución y la tasa&nbsp;RUNT.</p>
-  <div class="btn-row"><a class="btn btn--light" href="{{link:soat}}" target="_blank" rel="noopener">Comprar mi SOAT{{icon:external:icon--sm}}</a><a class="btn btn--outline-light" href="{{root}}files/TarifasSOAT2026.pdf" target="_blank" rel="noopener">{{icon:download:icon--sm}}Descargar en PDF</a></div>
+<section class="cot-wrap soat-top">
+  <div class="cot-grid">
+    <aside class="frame cot-side" aria-labelledby="titulo">
+      <nav class="breadcrumbs" aria-label="Ruta de navegación"><ol><li><a href="{{root}}">Inicio</a></li><li><a href="{{root}}personas/#soat">Personas</a></li><li aria-current="page">Tarifas SOAT 2026</li></ol></nav>
+      <h1 id="titulo"><span class="dim">Tarifas</span> SOAT 2026.</h1>
+      <p class="lead">Busca la clase de tu vehículo. El total a pagar ya incluye la contribución y la tasa&nbsp;RUNT.</p>
+      <p class="cot-intro">Valores oficiales para 2026. Si no sabes cuál es tu clase, te ayudamos por WhatsApp.</p>
+      <div class="btn-row soat-top__btns"><a class="btn btn--light" href="{{link:soat}}" target="_blank" rel="noopener">Comprar mi SOAT{{icon:external:icon--sm}}</a><a class="btn btn--outline-light" href="{{root}}files/TarifasSOAT2026.pdf" target="_blank" rel="noopener">{{icon:download:icon--sm}}Descargar en PDF</a></div>
+    </aside>
+    <nav class="card cot-card soat-pick" aria-labelledby="soat-pick-t">
+      <p class="cot-count">Elige tu vehículo</p>
+      <h2 id="soat-pick-t">¿Qué vehículo tienes?</h2>
+      <ul class="soat-pick__list">${d.clases.map((c) => `<li><a href="#clase-${c.n}"><span class="soat-card__icon">{{icon:${c.icono}}}</span><span><b>${c.nombre}</b><small>Desde ${$(Math.min(...c.tablas.flatMap((t) => t.filas.map((f) => f[4]))))}</small></span></a></li>`).join('')}</ul>
+    </nav>
+  </div>
 </section>
 
 <section class="section soat">
   <div class="container">
-    <nav class="soat-jump" aria-label="Clases de vehículo"><ul class="jump">${d.clases.map((c) => `<li><a class="chip" href="#clase-${c.n}">${c.nombre}</a></li>`).join('')}</ul></nav>
     <div class="soat-list">${d.clases.map((c) => `
       <article class="card soat-card" id="clase-${c.n}" aria-labelledby="clase-${c.n}-t">
         <header class="soat-card__head"><span class="soat-card__icon">{{icon:${c.icono}}}</span><div><p class="soat-card__kicker">Clase ${c.n}</p><h2 id="clase-${c.n}-t">${c.nombre}</h2></div></header>
