@@ -38,6 +38,9 @@ jobs:
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
+          # El servidor FTP del hosting presenta el certificado de tx-s2.serverpanel.com, no el de ftp.angopi.co:
+          # con la verificación estricta del nombre la conexión se corta. Sigue cifrada (TLS 1.3); solo se omite esa comparación.
+          security: loose
           local-dir: ./dist/
           server-dir: ${{ vars.FTP_DIR || '/public_html/' }}
           # Solo sube lo que cambió y nunca borra lo que no subió él (correo, cgi-bin, la landing de WordPress).
