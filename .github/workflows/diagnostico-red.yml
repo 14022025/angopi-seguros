@@ -29,3 +29,9 @@ jobs:
         run: timeout 15 bash -c 'exec 3<>/dev/tcp/ftp.angopi.co/21; head -n1 <&3' || echo "sin saludo del servidor"
       - name: Saludo del servidor SSH
         run: timeout 15 bash -c 'exec 3<>/dev/tcp/ftp.angopi.co/22; head -n1 <&3' || echo "sin saludo del servidor"
+      - name: Negociación TLS del FTPS (sin credenciales)
+        run: |
+          timeout 25 openssl s_client -connect ftp.angopi.co:21 -starttls ftp -servername ftp.angopi.co </dev/null 2>&1 | grep -E "subject=|issuer=|Verify return|Verification|Protocol|Cipher is|CONNECTED|error|alert|verify error" | head -15 || echo "sin respuesta TLS"
+      - name: FTPS detallado con curl (sin credenciales)
+        run: |
+          timeout 40 curl -v --ssl-reqd --ftp-ssl-control --connect-timeout 15 --max-time 35 "ftp://ftp.angopi.co/" --user anonymous:a@b.c 2>&1 | grep -E "^[<>*] " | grep -vE "^\* (Added|Hostname|ALPN|Trying)" | head -40 || true
