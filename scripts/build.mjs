@@ -320,7 +320,8 @@ function agencySchema() {
       addressRegion: SITE.region,
       addressCountry: 'CO',
     },
-    areaServed: 'CO',
+    areaServed: [{ '@type': 'City', name: 'Barranquilla' }, { '@type': 'Country', name: 'Colombia' }],
+    geo: { '@type': 'GeoCoordinates', latitude: 11.0145337, longitude: -74.8137678 },
     knowsAbout: ['Seguros de carro', 'SOAT', 'Seguros de vida', 'Seguros de salud', 'Seguros de hogar', 'Seguro de arrendamiento', 'Seguros estudiantiles', 'Pólizas de cumplimiento', 'Seguros para empresas'],
     contactPoint: [
       { '@type': 'ContactPoint', contactType: 'customer service', telephone: SITE.phone1Raw, email: SITE.email, areaServed: 'CO', availableLanguage: 'es' },
@@ -414,7 +415,7 @@ function layout(meta, body, ctx) {
   <title>${esc(title)}</title>
   <script>document.documentElement.classList.add('js')</script>
   <meta name="description" content="${esc(meta.description)}">
-  ${meta.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${esc(canonical)}">`}
+  ${meta.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${esc(canonical)}">`}${PROD || meta.noindex ? '' : '\n  <meta name="robots" content="noindex">'}
   <meta name="theme-color" content="#418ef2">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_CO">
