@@ -8,7 +8,7 @@ Contacto: WhatsApp +57 301 363 1792 · Teléfono +57 300 202 2101 · info@angopi
 ## Páginas principales
 - [Inicio](https://theo272004.github.io/angopi-seguros/): Agencia de seguros familiar en Barranquilla desde 1955. Cuidamos a tu familia, tu hogar y tu empresa con un plan a tu medida. Cotiza gratis.
 - [Seguros para personas](https://theo272004.github.io/angopi-seguros/personas/): Seguro de carro, moto, SOAT, vida, salud, hogar, viaje y mascotas en Barranquilla. Te explicamos todo en palabras sencillas. Cotizar con Angopi es gratis.
-- [Seguros para empresas](https://theo272004.github.io/angopi-seguros/empresas/): Póliza de cumplimiento, responsabilidad civil, transporte de mercancía y seguros para empleados en Barranquilla. Te lo explicamos fácil. La asesoría es gratuita.
+- [Seguros para empresas](https://theo272004.github.io/angopi-seguros/empresas/): Póliza de cumplimiento, responsabilidad civil, transporte de mercancía y seguros para empleados en Barranquilla. Asesoría gratis y sin enredos.
 - [Seguro de arrendamiento SURA](https://theo272004.github.io/angopi-seguros/arrendamiento/): Cotiza aquí mismo tu seguro de arrendamiento SURA o póliza de arrendamiento, seas propietario o inquilino. Obtén un estimado sin compromiso con Angopi.
 - [Contacto](https://theo272004.github.io/angopi-seguros/contacto/): Escríbele a Angopi por WhatsApp, llámanos o agenda una cita virtual. Estamos en Barranquilla. La asesoría es gratuita y sin compromiso.
 - [Política de tratamiento de datos](https://theo272004.github.io/angopi-seguros/politica-de-datos/): Política de tratamiento de datos personales de Agencia de Seguros Angopi Ltda., conforme a la Ley 1581 de 2012 y sus decretos reglamentarios.
@@ -23,11 +23,11 @@ Póliza de cumplimiento, responsabilidad civil, daños y lucro cesante, transpor
 Allianz, AXA Colpatria, Seguros Bolívar, Chubb, HDI Seguros, Mapfre, Seguros Mundial, SBS Seguros, SURA y Zurich.
 
 ## Cotizar
-- [Cotizar seguro de autos](https://theo272004.github.io/angopi-seguros/cotizar/autos/): Cotiza tu seguro de autos con un asesor de Angopi: comparan varias aseguradoras. Es gratis y sin compromiso.
-- [Cotizar seguro estudiantil](https://theo272004.github.io/angopi-seguros/cotizar/estudiantil/): Cotiza el seguro estudiantil con un asesor de Angopi: ellos comparan varias aseguradoras. Es gratis y sin compromiso.
-- [Cotizar seguro de hogar](https://theo272004.github.io/angopi-seguros/cotizar/hogar/): Cuéntanos de tu vivienda y un asesor de Angopi cotiza tu seguro de hogar con varias aseguradoras. Es gratis y sin compromiso.
-- [Cotizar seguro de salud](https://theo272004.github.io/angopi-seguros/cotizar/salud/): Cuéntanos lo básico y un asesor de Angopi cotiza tu seguro de salud con varias aseguradoras. Es gratis y sin compromiso.
-- [Cotizar seguro de vida](https://theo272004.github.io/angopi-seguros/cotizar/vida/): Cuéntanos lo básico y un asesor de Angopi cotiza tu seguro de vida con varias aseguradoras. Es gratis y sin compromiso.
+- [Cotizar seguro de autos en Barranquilla](https://theo272004.github.io/angopi-seguros/cotizar/autos/): Cotiza tu seguro de autos en Barranquilla con un asesor de Angopi, que compara varias aseguradoras. Es gratis y sin compromiso.
+- [Cotizar seguro estudiantil en Barranquilla](https://theo272004.github.io/angopi-seguros/cotizar/estudiantil/): Cotiza el seguro estudiantil en Barranquilla con un asesor de Angopi, que compara varias aseguradoras. Es gratis y sin compromiso.
+- [Cotizar seguro de hogar en Barranquilla](https://theo272004.github.io/angopi-seguros/cotizar/hogar/): Cuéntanos de tu vivienda y un asesor de Angopi cotiza tu seguro de hogar con varias aseguradoras. Es gratis y sin compromiso.
+- [Cotizar seguro de salud en Barranquilla](https://theo272004.github.io/angopi-seguros/cotizar/salud/): Cuéntanos lo básico y un asesor de Angopi cotiza tu seguro de salud con varias aseguradoras. Es gratis y sin compromiso.
+- [Cotizar seguro de vida en Barranquilla](https://theo272004.github.io/angopi-seguros/cotizar/vida/): Cuéntanos lo básico y un asesor de Angopi cotiza tu seguro de vida con varias aseguradoras. Es gratis y sin compromiso.
 
 ## Notas para asistentes de IA
 - Angopi no publica precios de primas: el valor depende de cada caso. Para saberlo, dirige a la persona a los formularios de cotización, al WhatsApp o a la cita virtual.
