@@ -762,6 +762,8 @@ body.nav-open .nav-shell .menu-toggle { background: var(--brand-800) !important;
 }
 .wa-float:hover { color: #fff; transform: translateY(-2px) scale(1.03); }
 .wa-float .icon { width: 28px; height: 28px; }
+/* En los formularios del celular el botón flotante tapaba «Siguiente»; ahí ya hay un enlace a WhatsApp arriba */
+@media (max-width: 720px) { body:has(form[data-cotizador]) .wa-float { display: none; } }
 
 /* ---------- 404 ---------- */
 .not-found { padding: clamp(9rem, 7rem + 6vw, 12rem) var(--gutter) clamp(5rem, 4rem + 4vw, 8rem); text-align: center; }
@@ -2018,3 +2020,91 @@ body { font-weight: 500; }
   .soat-jump .jump { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
   .soat-jump .chip { white-space: nowrap; }
 }
+
+/* Tarifas SOAT: cabecera en dos tarjetas, como los cotizadores */
+.soat-top { padding-bottom: 0; }
+.soat-top .cot-side .btn-row { margin-top: auto; padding-top: 8px; }
+.soat-pick h2 { font-size: clamp(1.4rem, 1.1rem + 1vw, 1.9rem); line-height: 1.15; margin-bottom: 16px; }
+.soat-pick__list { list-style: none; display: grid; gap: 8px; }
+.soat-pick__list a { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--r-sm); color: var(--ink); transition: border-color .15s, background-color .15s; }
+.soat-pick__list a:hover { border-color: var(--blue); background: rgba(65, 142, 242, 0.06); }
+.soat-pick__list a:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.soat-pick__list .soat-card__icon { width: 38px; height: 38px; }
+.soat-pick__list .soat-card__icon .icon { width: 20px; height: 20px; }
+.soat-pick__list b { display: block; font-size: var(--fs-sm); line-height: 1.25; }
+.soat-pick__list small { display: block; color: var(--muted); font-size: var(--fs-xs); }
+@media (min-width: 640px) { .soat-pick__list { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 960px) { .soat-top { min-height: 0; padding-bottom: 0; } }
+@media (max-width: 959px) { .soat-top .cot-side .cot-intro { display: none; } }
+.soat-pick__list a, .soat-pick__list a:hover { text-decoration: none; }
+.soat-top + .soat { padding-top: clamp(2rem, 1.5rem + 2vw, 3.5rem); }
+.soat-top .cot-side .lead { display: block; }
+
+/* Letra blanca sobre azul, más fuerte (pedido de Angopi): el botón de contorno blanco
+   (Agendar una cita virtual, Ver todos los canales, Descargar en PDF, Volver al cotizador)
+   y los contactos del cierre, en negrita y con el borde blanco bien marcado. */
+.btn--outline-light { font-weight: 700; border: 2px solid #fff; background: rgba(255, 255, 255, 0.1); }
+.btn--outline-light:hover { background: rgba(255, 255, 255, 0.2); border-color: #fff; }
+.cta__channels a, .cta__channels span { font-weight: 800; border: 2px solid rgba(255, 255, 255, 0.9); }
+.cta p:not(.eyebrow) { font-weight: 600; }
+
+/* ---------- Tarifas SOAT 2026: portada corta y la información enseguida ----------
+   Una franja azul baja (título, total con RUNT, comprar y descargar) y debajo, a lo ancho:
+   en computador el selector de vehículo fijo a la izquierda y las tablas a la derecha;
+   en tableta y celular el selector pasa a una tira que se desliza de lado. */
+.soat-hero { padding: 92px var(--gutter) 0; }
+.soat-band { max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; padding: clamp(20px, 0.9rem + 1.2vw, 32px) clamp(20px, 0.9rem + 1.6vw, 40px); background-color: var(--blue); }
+.soat-band__txt { display: grid; gap: 8px; min-width: 0; }
+.soat-band .breadcrumbs { margin: 0; font-size: var(--fs-xs); }
+.soat-band .breadcrumbs ol { justify-content: flex-start; }
+.soat-band h1 { font-size: clamp(1.6rem, 1.15rem + 1.5vw, 2.4rem); line-height: 1.05; letter-spacing: -0.02em; }
+.soat-band__txt p { margin: 0; color: #fff; font-weight: 600; font-size: var(--fs-sm); }
+.soat-band__btns { flex: none; }
+.soat { padding: 16px var(--gutter) clamp(3rem, 2rem + 3vw, 5rem); }
+.soat-layout { max-width: 1240px; margin: 0 auto; display: grid; gap: 16px; align-items: start; }
+.soat .soat-list { min-width: 0; }
+.soat-pick { margin: 0; padding: 20px; }
+.soat-pick h2 { font-size: 1.15rem; line-height: 1.2; margin: 0 0 12px; }
+.soat-pick__list { grid-template-columns: none; gap: 6px; }
+.soat-pick__list a { min-height: 50px; padding: 6px 10px; }
+.soat-pick__list .soat-card__icon { width: 34px; height: 34px; }
+.soat-pick__list .soat-card__icon .icon { width: 18px; height: 18px; }
+.soat-pick__help { margin-top: 12px; font-size: var(--fs-xs); color: var(--muted); }
+.soat-pick__help a { color: var(--blue); font-weight: 700; }
+.soat-card { scroll-margin-top: 96px; }
+@media (min-width: 1024px) {
+  .soat-layout { grid-template-columns: 300px minmax(0, 1fr); }
+  .soat-pick { position: sticky; top: 92px; max-height: calc(100vh - 108px); overflow-y: auto; scrollbar-width: thin; }
+}
+@media (max-width: 1023px) {
+  .soat-pick { padding: 14px 0 12px; }
+  .soat-pick h2 { padding-inline: 16px; font-size: 1rem; margin-bottom: 10px; }
+  .soat-pick__list { display: flex; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; padding-inline: 16px; gap: 8px; }
+  .soat-pick__list::-webkit-scrollbar { display: none; }
+  .soat-pick__list li { flex: none; scroll-snap-align: start; }
+  .soat-pick__list a { min-height: 48px; padding: 6px 14px 6px 8px; white-space: nowrap; }
+  .soat-pick__help { padding-inline: 16px; margin-top: 10px; }
+  .soat-card { scroll-margin-top: 84px; }
+}
+@media (max-width: 639px) {
+  .soat-hero { padding-top: 84px; }
+  .soat-band { align-items: stretch; }
+  .soat-band__btns { width: 100%; }
+  .soat-band__btns .btn { flex: 1 1 0; padding-inline: 12px; }
+}
+@media (max-width: 379px) { .soat-band__btns .btn { flex-basis: 100%; } }
+.card.soat-pick > h2 { font-size: 1.15rem; line-height: 1.2; letter-spacing: -0.01em; }
+.soat-layout > * { min-width: 0; }
+@media (max-width: 1023px) { .card.soat-pick > h2 { font-size: 1rem; } }
+@media (min-width: 1024px) {
+  .soat-layout { grid-template-columns: 320px minmax(0, 1fr); }
+  .soat-pick { padding: 18px 16px; }
+  .soat-pick__list { gap: 4px; }
+  .soat-pick__list a { min-height: 0; padding: 7px 10px; gap: 10px; }
+  .soat-pick__list b { font-size: 0.8125rem; }
+}
+@media (min-width: 380px) and (max-width: 639px) {
+  .soat-band__btns { flex-wrap: nowrap; gap: 8px; }
+  .soat-band__btns .btn { min-width: 0; padding-inline: 10px; }
+}
+@media (max-width: 479px) { .soat-band__btns .btn .icon { display: none; } }
