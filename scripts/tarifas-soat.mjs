@@ -25,33 +25,32 @@ crumb: Tarifas SOAT 2026
 light: true
 ---
 <!-- Página generada con scripts/tarifas-soat.mjs: editar src/data/tarifas-soat-2026.json, no este archivo -->
-<section class="cot-wrap soat-top">
-  <div class="cot-grid">
-    <aside class="frame cot-side" aria-labelledby="titulo">
+<section class="soat-hero">
+  <div class="frame soat-band">
+    <div class="soat-band__txt">
       <nav class="breadcrumbs" aria-label="Ruta de navegación"><ol><li><a href="{{root}}">Inicio</a></li><li><a href="{{root}}personas/#soat">Personas</a></li><li aria-current="page">Tarifas SOAT 2026</li></ol></nav>
       <h1 id="titulo"><span class="dim">Tarifas</span> SOAT 2026.</h1>
-      <p class="lead">Busca la clase de tu vehículo. El total a pagar ya incluye la contribución y la tasa&nbsp;RUNT.</p>
-      <p class="cot-intro">Valores oficiales para 2026. Si no sabes cuál es tu clase, te ayudamos por WhatsApp.</p>
-      <div class="btn-row soat-top__btns"><a class="btn btn--light" href="{{link:soat}}" target="_blank" rel="noopener">Comprar mi SOAT{{icon:external:icon--sm}}</a><a class="btn btn--outline-light" href="{{root}}files/TarifasSOAT2026.pdf" target="_blank" rel="noopener">{{icon:download:icon--sm}}Descargar en PDF</a></div>
-    </aside>
-    <nav class="card cot-card soat-pick" aria-labelledby="soat-pick-t">
-      <p class="cot-count">Elige tu vehículo</p>
-      <h2 id="soat-pick-t">¿Qué vehículo tienes?</h2>
-      <ul class="soat-pick__list">${d.clases.map((c) => `<li><a href="#clase-${c.n}"><span class="soat-card__icon">{{icon:${c.icono}}}</span><span><b>${c.nombre}</b><small>Desde ${$(Math.min(...c.tablas.flatMap((t) => t.filas.map((f) => f[4]))))}</small></span></a></li>`).join('')}</ul>
-    </nav>
+      <p>Valores oficiales. El total a pagar ya incluye la contribución y la tasa&nbsp;RUNT.</p>
+    </div>
+    <div class="btn-row soat-band__btns"><a class="btn btn--light" href="{{link:soat}}" target="_blank" rel="noopener">Comprar mi SOAT{{icon:external:icon--sm}}</a><a class="btn btn--outline-light" href="{{root}}files/TarifasSOAT2026.pdf" target="_blank" rel="noopener">{{icon:download:icon--sm}}Descargar en PDF</a></div>
   </div>
 </section>
 
-<section class="section soat">
-  <div class="container">
+<section class="soat" aria-labelledby="titulo">
+  <div class="soat-layout">
+    <nav class="card soat-pick" aria-labelledby="soat-pick-t">
+      <h2 id="soat-pick-t">¿Qué vehículo tienes?</h2>
+      <ul class="soat-pick__list">${d.clases.map((c) => `<li><a href="#clase-${c.n}"><span class="soat-card__icon">{{icon:${c.icono}}}</span><span><b>${c.nombre}</b><small>Desde ${$(Math.min(...c.tablas.flatMap((t) => t.filas.map((f) => f[4]))))}</small></span></a></li>`).join('')}</ul>
+      <p class="soat-pick__help">¿No sabes cuál es tu clase? <a href="{{wa:¡Hola! Quiero saber cuánto cuesta el SOAT de mi vehículo.}}" target="_blank" rel="noopener">Te ayudamos por WhatsApp</a></p>
+    </nav>
     <div class="soat-list">${d.clases.map((c) => `
       <article class="card soat-card" id="clase-${c.n}" aria-labelledby="clase-${c.n}-t">
         <header class="soat-card__head"><span class="soat-card__icon">{{icon:${c.icono}}}</span><div><p class="soat-card__kicker">Clase ${c.n}</p><h2 id="clase-${c.n}-t">${c.nombre}</h2></div></header>
         <div class="soat-card__body">${c.tablas.map(tabla).join('')}
         </div>
       </article>`).join('')}
+      <p class="soat-note">Los valores pueden cambiar según disposición del Gobierno. Tasa RUNT incluida: ${$(d.runt)}. ¿Dudas sobre tu clase? <a href="{{wa:¡Hola! Quiero saber cuánto cuesta el SOAT de mi vehículo.}}" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>.</p>
     </div>
-    <p class="soat-note">Los valores pueden cambiar según disposición del Gobierno. Tasa RUNT incluida: ${$(d.runt)}. ¿Dudas sobre tu clase? <a href="{{wa:¡Hola! Quiero saber cuánto cuesta el SOAT de mi vehículo.}}" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>.</p>
   </div>
 </section>
 `;

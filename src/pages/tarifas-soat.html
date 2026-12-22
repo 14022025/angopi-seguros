@@ -7,25 +7,24 @@ crumb: Tarifas SOAT 2026
 light: true
 ---
 <!-- Página generada con scripts/tarifas-soat.mjs: editar src/data/tarifas-soat-2026.json, no este archivo -->
-<section class="cot-wrap soat-top">
-  <div class="cot-grid">
-    <aside class="frame cot-side" aria-labelledby="titulo">
+<section class="soat-hero">
+  <div class="frame soat-band">
+    <div class="soat-band__txt">
       <nav class="breadcrumbs" aria-label="Ruta de navegación"><ol><li><a href="{{root}}">Inicio</a></li><li><a href="{{root}}personas/#soat">Personas</a></li><li aria-current="page">Tarifas SOAT 2026</li></ol></nav>
       <h1 id="titulo"><span class="dim">Tarifas</span> SOAT 2026.</h1>
-      <p class="lead">Busca la clase de tu vehículo. El total a pagar ya incluye la contribución y la tasa&nbsp;RUNT.</p>
-      <p class="cot-intro">Valores oficiales para 2026. Si no sabes cuál es tu clase, te ayudamos por WhatsApp.</p>
-      <div class="btn-row soat-top__btns"><a class="btn btn--light" href="{{link:soat}}" target="_blank" rel="noopener">Comprar mi SOAT{{icon:external:icon--sm}}</a><a class="btn btn--outline-light" href="{{root}}files/TarifasSOAT2026.pdf" target="_blank" rel="noopener">{{icon:download:icon--sm}}Descargar en PDF</a></div>
-    </aside>
-    <nav class="card cot-card soat-pick" aria-labelledby="soat-pick-t">
-      <p class="cot-count">Elige tu vehículo</p>
-      <h2 id="soat-pick-t">¿Qué vehículo tienes?</h2>
-      <ul class="soat-pick__list"><li><a href="#clase-1"><span class="soat-card__icon">{{icon:motorbike}}</span><span><b>Motos</b><small>Desde $124.100</small></span></a></li><li><a href="#clase-2"><span class="soat-card__icon">{{icon:car}}</span><span><b>Camperos y camionetas</b><small>Desde $792.800</small></span></a></li><li><a href="#clase-3"><span class="soat-card__icon">{{icon:truck}}</span><span><b>Carros de carga o mixtos</b><small>Desde $888.400</small></span></a></li><li><a href="#clase-4"><span class="soat-card__icon">{{icon:plus}}</span><span><b>Carros oficiales, especiales o ambulancias</b><small>Desde $999.500</small></span></a></li><li><a href="#clase-5"><span class="soat-card__icon">{{icon:car}}</span><span><b>Carros familiares</b><small>Desde $447.300</small></span></a></li><li><a href="#clase-6"><span class="soat-card__icon">{{icon:users}}</span><span><b>Carros para 6 personas o más</b><small>Desde $797.300</small></span></a></li><li><a href="#clase-7"><span class="soat-card__icon">{{icon:car}}</span><span><b>Taxis y microbuses urbanos</b><small>Desde $281.900</small></span></a></li><li><a href="#clase-8"><span class="soat-card__icon">{{icon:truck}}</span><span><b>Buses de servicio público urbano</b><small>Desde $673.300</small></span></a></li><li><a href="#clase-9"><span class="soat-card__icon">{{icon:truck}}</span><span><b>Servicio público intermunicipal</b><small>Desde $665.500</small></span></a></li></ul>
-    </nav>
+      <p>Valores oficiales. El total a pagar ya incluye la contribución y la tasa&nbsp;RUNT.</p>
+    </div>
+    <div class="btn-row soat-band__btns"><a class="btn btn--light" href="{{link:soat}}" target="_blank" rel="noopener">Comprar mi SOAT{{icon:external:icon--sm}}</a><a class="btn btn--outline-light" href="{{root}}files/TarifasSOAT2026.pdf" target="_blank" rel="noopener">{{icon:download:icon--sm}}Descargar en PDF</a></div>
   </div>
 </section>
 
-<section class="section soat">
-  <div class="container">
+<section class="soat" aria-labelledby="titulo">
+  <div class="soat-layout">
+    <nav class="card soat-pick" aria-labelledby="soat-pick-t">
+      <h2 id="soat-pick-t">¿Qué vehículo tienes?</h2>
+      <ul class="soat-pick__list"><li><a href="#clase-1"><span class="soat-card__icon">{{icon:motorbike}}</span><span><b>Motos</b><small>Desde $124.100</small></span></a></li><li><a href="#clase-2"><span class="soat-card__icon">{{icon:car}}</span><span><b>Camperos y camionetas</b><small>Desde $792.800</small></span></a></li><li><a href="#clase-3"><span class="soat-card__icon">{{icon:truck}}</span><span><b>Carros de carga o mixtos</b><small>Desde $888.400</small></span></a></li><li><a href="#clase-4"><span class="soat-card__icon">{{icon:plus}}</span><span><b>Carros oficiales, especiales o ambulancias</b><small>Desde $999.500</small></span></a></li><li><a href="#clase-5"><span class="soat-card__icon">{{icon:car}}</span><span><b>Carros familiares</b><small>Desde $447.300</small></span></a></li><li><a href="#clase-6"><span class="soat-card__icon">{{icon:users}}</span><span><b>Carros para 6 personas o más</b><small>Desde $797.300</small></span></a></li><li><a href="#clase-7"><span class="soat-card__icon">{{icon:car}}</span><span><b>Taxis y microbuses urbanos</b><small>Desde $281.900</small></span></a></li><li><a href="#clase-8"><span class="soat-card__icon">{{icon:truck}}</span><span><b>Buses de servicio público urbano</b><small>Desde $673.300</small></span></a></li><li><a href="#clase-9"><span class="soat-card__icon">{{icon:truck}}</span><span><b>Servicio público intermunicipal</b><small>Desde $665.500</small></span></a></li></ul>
+      <p class="soat-pick__help">¿No sabes cuál es tu clase? <a href="{{wa:¡Hola! Quiero saber cuánto cuesta el SOAT de mi vehículo.}}" target="_blank" rel="noopener">Te ayudamos por WhatsApp</a></p>
+    </nav>
     <div class="soat-list">
       <article class="card soat-card" id="clase-1" aria-labelledby="clase-1-t">
         <header class="soat-card__head"><span class="soat-card__icon">{{icon:motorbike}}</span><div><p class="soat-card__kicker">Clase 1</p><h2 id="clase-1-t">Motos</h2></div></header>
@@ -187,7 +186,7 @@ light: true
           </table>
         </div>
       </article>
+      <p class="soat-note">Los valores pueden cambiar según disposición del Gobierno. Tasa RUNT incluida: $2.400. ¿Dudas sobre tu clase? <a href="{{wa:¡Hola! Quiero saber cuánto cuesta el SOAT de mi vehículo.}}" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>.</p>
     </div>
-    <p class="soat-note">Los valores pueden cambiar según disposición del Gobierno. Tasa RUNT incluida: $2.400. ¿Dudas sobre tu clase? <a href="{{wa:¡Hola! Quiero saber cuánto cuesta el SOAT de mi vehículo.}}" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>.</p>
   </div>
 </section>
