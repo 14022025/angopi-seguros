@@ -51,8 +51,7 @@ SITE.version = createHash('sha1')
 
 const LINKS = {
   calendly: 'https://calendly.com/angopi-ltda',
-  // SOAT: página de SURA (antes Agentemotor). Se quitan las marcas utm del enlace que mandó Sara: eran de la propia web de SURA.
-  soat: 'https://www.sura.co/seguros/personas/movilidad/soat',
+  soat: 'https://angopi.co.agentemotor.com/portalclientes/formulario/soat',
   suraAutos: 'https://www.suraenlinea.com/movilidad/sura/seguro-de-carro?asesor=10218',
   suraMotos: 'https://www.suraenlinea.com/motos/plan-motos?asesor=10218',
   suraViaje: 'https://www.suraenlinea.com/viajes/sura?codigoAsesor=10218',
@@ -265,7 +264,7 @@ function render(html, ctx) {
   if (left) throw new Error(`Marcador sin resolver en ${ctx.path}: ${left[0]}`);
   // Enlaces que salen a terceros: se marcan para Google (sponsored) y para medir clics (data-tipo).
   const TIPOS = [
-    [/^https:\/\/(www\.suraenlinea\.com|www\.sura\.co|surafinancia\.com\.co|angopi\.co\.agentemotor\.com)\//, 'proveedor'],
+    [/^https:\/\/(www\.suraenlinea\.com|surafinancia\.com\.co|angopi\.co\.agentemotor\.com)\//, 'proveedor'],
     [/^https:\/\/docs\.google\.com\/forms\//, 'formulario'],
     [/^https:\/\/calendly\.com\//, 'cita'],
     [/^https:\/\/wa\.me\//, 'whatsapp'],
